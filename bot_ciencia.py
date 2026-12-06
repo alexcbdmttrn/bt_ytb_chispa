@@ -21,12 +21,12 @@ DEEPSEEK_URL = "https://api.deepseek.com/v1/chat/completions"
 PEXELS_API_KEY = os.getenv("PEXELS_API_KEY")
 YOUTUBE_USER_TOKEN = json.loads(os.getenv("YOUTUBE_USER_TOKEN") or "{}")
 PLAYLIST_ID = os.getenv("YOUTUBE_PLAYLIST_ID", "")
-CANAL_LINK = "https://www.youtube.com/@cienciaweirdoficial"
+CANAL_LINK = "https://www.youtube.com/@cienciaweirdoficial" # (Puedes cambiar el link al de Chispas si lo tienes)
 FACEBOOK_LINK = os.getenv("FACEBOOK_LINK", "")
 ESTADO_FILE = "estado_musica.json"
 TITULOS_FILE = "titulos_publicados.json"
 TEMAS_FILE = "temas_shorts.json"
-CATEGORY_ID = "28"
+CATEGORY_ID = "28" # Ciencia y tecnología, pero puede ser 27 (Educación) o 22 (People & Blogs)
 DURACION_MINIMA_SEGUNDOS = 480
 DURACION_MAXIMA_SEGUNDOS = 720
 NUM_PUNTOS = 5
@@ -48,49 +48,50 @@ INTERVALO_MIN_HORAS = float(os.getenv("INTERVALO_MIN_HORAS", "48"))
 ACTIVAR_DISCLOSURE_IA = True
 
 VOCES_ROTACION = [
-    {"voz": "es-MX-JorgeNeural", "estilo": "narrativo_masculino"}, {"voz": "es-MX-DaliaNeural", "estilo": "narrativo_femenino"},
-    {"voz": "es-ES-AlvaroNeural", "estilo": "dramatico_es"}, {"voz": "es-MX-ManuelNeural", "estilo": "conversacional"},
-    {"voz": "es-CO-GonzaloNeural", "estilo": "suspenso_colombiano"}, {"voz": "es-US-AlonsoNeural", "estilo": "rapido_neutro"}
+    {"voz": "es-MX-DaliaNeural", "estilo": "narrativo_femenino"}, 
+    {"voz": "es-ES-ElviraNeural", "estilo": "femenino_es"},
+    {"voz": "es-MX-JorgeNeural", "estilo": "narrativo_masculino"}, 
+    {"voz": "es-US-PalomaNeural", "estilo": "neutro_femenino"}
 ]
-VOZ_CANAL = {"voz": "es-MX-JorgeNeural", "tono": "-2Hz", "rate": "+5%"}
-VOCES_RESPALDO = ["es-MX-JorgeNeural", "es-US-AlonsoNeural", "es-ES-AlvaroNeural", "es-CO-GonzaloNeural", "es-MX-DaliaNeural"]
+VOZ_CANAL = {"voz": "es-MX-DaliaNeural", "tono": "-2Hz", "rate": "+5%"}
+VOCES_RESPALDO = ["es-MX-DaliaNeural", "es-ES-ElviraNeural", "es-MX-JorgeNeural", "es-US-PalomaNeural"]
 RATE_ETAPA = {"gancho": "+6%", "contexto": "+4%", "desarrollo": "+3%", "conclusion": "+1%"}
 PAUSA_ETAPA = {"gancho": 0.4, "contexto": 0.5, "desarrollo": 0.45, "conclusion": 0.7}
 FONDOS_DISPONIBLES = ["Binary Pulse.mp3", "Forward Momentum.mp3", "Peak Momentum.mp3", "The Ascent.mp3"]
 
-# ================= TEMAS (20) =================
+# ================= TEMAS (20 PILARES DE PSICOLOGÍA) =================
 TEMAS = [
-    {"tema": "flema_sistema_inmune", "seed": "flema sistema inmune ciencia", "angulo": "Lo que la flema y los mocos realmente revelan sobre tu sistema inmune y por qué son tu primera línea de defensa.", "keywords": ["flema", "sistema inmune", "mucosidad", "defensas", "biologia"], "contextos": ["cuerpo humano", "microscopio", "laboratorio", "sistema inmune"], "hashtags": ["#SistemaInmune", "#Biologia", "#Ciencia"]},
-    {"tema": "estornudo_peligro", "seed": "qué pasa si aguantas un estornudo", "angulo": "Por qué aguantarte un estornudo puede romperte un vaso sanguíneo, el tímpano o algo peor.", "keywords": ["estornudo", "presion", "cuerpo humano", "reflejo", "peligro"], "contextos": ["cuerpo humano", "anatomia abstracta", "laboratorio"], "hashtags": ["#Estornudo", "#CuerpoHumano", "#Ciencia"]},
-    {"tema": "sudor_quimica", "seed": "por qué suda el cuerpo química", "angulo": "La química oculta del sudor: por qué tu cuerpo produce dos tipos distintos y qué revelan de tu estado emocional.", "keywords": ["sudor", "glándulas", "quimica", "cuerpo", "temperatura"], "contextos": ["cuerpo humano", "piel abstracta", "microscopio"], "hashtags": ["#Sudor", "#Biologia", "#Ciencia"]},
-    {"tema": "bacterias_intestino", "seed": "bacterias intestino cerebro", "angulo": "Tienes más bacterias que células humanas: cómo tu intestino controla tu estado de ánimo y tus antojos.", "keywords": ["microbioma", "intestino", "bacterias", "cerebro", "digestion"], "contextos": ["intestino abstracto", "microscopio", "cerebro", "laboratorio"], "hashtags": ["#Microbioma", "#Intestino", "#Ciencia"]},
-    {"tema": "lagrimas_tipos", "seed": "tipos de lágrimas ciencia", "angulo": "No todas las lágrimas son iguales: la ciencia descubrió que tu cuerpo produce 3 tipos distintos con funciones diferentes.", "keywords": ["lagrimas", "emociones", "ojos", "quimica", "cerebro"], "contextos": ["ojos abstractos", "microscopio", "cerebro"], "hashtags": ["#Lagrimas", "#Biologia", "#Ciencia"]},
-    {"tema": "adn_neandertal", "seed": "adn neandertal humanos modernos", "angulo": "El 2% de tu ADN no es humano: los rasgos que heredaste de los neandertales y que aún hoy te afectan.", "keywords": ["adn", "neandertal", "genetica", "evolucion", "humanos"], "contextos": ["adn abstracto", "cadena de ADN", "evolucion humana abstracta"], "hashtags": ["#ADN", "#Genetica", "#Evolucion"]},
-    {"tema": "vestigios_evolutivos", "seed": "vestigios evolutivos cuerpo humano", "angulo": "Las partes de tu cuerpo que ya no necesitas: los vestigios evolutivos que la evolución olvidó eliminar.", "keywords": ["vestigios", "evolucion", "cuerpo", "organos", "vestigial"], "contextos": ["cuerpo humano abstracto", "anatomia simplificada", "evolucion"], "hashtags": ["#Evolucion", "#CuerpoHumano", "#Ciencia"]},
-    {"tema": "sentido_extra", "seed": "sexto sentido humano ciencia", "angulo": "El 'sexto sentido' que sí existe: la interocepcion, el sentido que tu cerebro usa para leer tu propio cuerpo.", "keywords": ["sexto sentido", "interocepcion", "cerebro", "sentidos", "percepcion"], "contextos": ["cerebro abstracto", "neuronas", "cuerpo simplificado"], "hashtags": ["#SextoSentido", "#Neurociencia", "#Ciencia"]},
-    {"tema": "sangre_azul", "seed": "sangre azul personas raras", "angulo": "La condición genética que hace que tu sangre sea azul: por qué existe y quiénes la tienen.", "keywords": ["sangre", "genetica", "hemoglobina", "raro", "cuerpo"], "contextos": ["sangre abstracta", "microscopio", "adn abstracto"], "hashtags": ["#Genetica", "#Sangre", "#Ciencia"]},
-    {"tema": "sin_huesos", "seed": "personas sin huesos condición rara", "angulo": "Las personas que nacen sin huesos: la rara condición que convierte el cuerpo en una máquina flexible.", "keywords": ["huesos", "genetica", "condicion rara", "cuerpo", "esqueleto"], "contextos": ["esqueleto abstracto", "cuerpo simplificado", "adn"], "hashtags": ["#Genetica", "#CuerpoHumano", "#Ciencia"]},
-    {"tema": "casi_moriste", "seed": "veces que casi moriste sin darte cuenta", "angulo": "Las veces que casi moriste sin darte cuenta: los mecanismos de tu cuerpo que te salvan todos los días.", "keywords": ["supervivencia", "casi muerte", "cuerpo", "instinto", "peligro"], "contextos": ["cuerpo simplificado", "cerebro abstracto", "atmosfera oscura"], "hashtags": ["#Supervivencia", "#CuerpoHumano", "#Ciencia"]},
-    {"tema": "cerebro_miente", "seed": "cerebro te miente ilusiones", "angulo": "Tu cerebro te miente 80 veces al día: las ilusiones perceptivas que te hacen ver cosas que no están ahí.", "keywords": ["cerebro", "ilusiones", "percepcion", "sesgos", "vision"], "contextos": ["cerebro abstracto", "neuronas", "patrones visuales"], "hashtags": ["#Cerebro", "#Neurociencia", "#Ciencia"]},
-    {"tema": "veneno_cotidiano", "seed": "venenos cotidianos casa", "angulo": "Los venenos invisibles que tocas todos los días: sustancias comunes que tu cuerpo procesa sin que lo sepas.", "keywords": ["veneno", "quimica", "cotidiano", "toxinas", "cuerpo"], "contextos": ["laboratorio abstracto", "quimica", "casa simplificada"], "hashtags": ["#Quimica", "#Ciencia", "#Venenos"]},
-    {"tema": "parasitos_cuerpo", "seed": "parásitos cuerpo humano ciencia", "angulo": "Los parásitos que viven en tu cuerpo sin que lo notes: el ecosistema oculto que llevas encima.", "keywords": ["parasitos", "microbios", "cuerpo", "biologia", "ecosistema"], "contextos": ["microscopio", "cuerpo abstracto", "laboratorio"], "hashtags": ["#Parasitos", "#Biologia", "#Ciencia"]},
-    {"tema": "radiacion_cotidiana", "seed": "radiación cotidiana cuerpo", "angulo": "La radiación invisible que recibes todos los días: por qué tu cuerpo está diseñado para sobrevivirla.", "keywords": ["radiacion", "atomo", "cuerpo", "fisica", "energia"], "contextos": ["atomo abstracto", "radiacion", "laboratorio"], "hashtags": ["#Fisica", "#Radiacion", "#Ciencia"]},
-    {"tema": "tierra_se_detiene", "seed": "qué pasaría si la tierra deja de girar", "angulo": "Qué pasaría si la Tierra dejara de girar mañana: los efectos en cadena sobre el clima, los océanos y tu cuerpo.", "keywords": ["tierra", "rotacion", "gravedad", "catastrofe", "fisica"], "contextos": ["planeta tierra abstracto", "espacio", "atmosfera"], "hashtags": ["#Tierra", "#Fisica", "#Ciencia"]},
-    {"tema": "sol_se_apaga", "seed": "qué pasaría si el sol se apaga", "angulo": "Qué pasaría si el Sol se apagara por 24 horas: el efecto dominó que congelaría la Tierra en horas.", "keywords": ["sol", "energia", "tierra", "frio", "espacio"], "contextos": ["sol abstracto", "espacio profundo", "planeta congelado"], "hashtags": ["#Sol", "#Espacio", "#Ciencia"]},
-    {"tema": "agujero_negro_sonido", "seed": "sonido agujero negro ciencia", "angulo": "El sonido que emite un agujero negro: por qué el universo tiene una 'banda sonora' que no deberías escuchar.", "keywords": ["agujero negro", "sonido", "universo", "espacio", "fisica"], "contextos": ["agujero negro abstracto", "espacio profundo", "ondas"], "hashtags": ["#AgujeroNegro", "#Espacio", "#Fisica"]},
-    {"tema": "universo_infinito", "seed": "universo infinito o finito ciencia", "angulo": "¿El universo es infinito? Lo que la física moderna realmente sabe (y lo que no puede responder).", "keywords": ["universo", "infinito", "cosmologia", "espacio", "fisica"], "contextos": ["espacio profundo", "galaxias", "cosmos abstracto"], "hashtags": ["#Universo", "#Cosmologia", "#Ciencia"]},
-    {"tema": "materia_oscura", "seed": "materia oscura que es ciencia", "angulo": "La materia oscura: el 27% del universo que no podemos ver y que sostiene toda la estructura cósmica.", "keywords": ["materia oscura", "universo", "galaxias", "fisica", "cosmologia"], "contextos": ["galaxias abstractas", "espacio profundo", "particulas"], "hashtags": ["#MateriaOscura", "#Universo", "#Fisica"]},
+    {"tema": "perdida_memoria", "seed": "por que olvido las cosas", "angulo": "Por qué tu cerebro decide olvidar cosas cotidianas (nombres, llaves) y cómo funciona realmente la memoria a los 45+.", "keywords": ["memoria", "olvidos", "cerebro", "edad", "recordar"], "contextos": ["cerebro abstracto", "persona mayor pensando", "llaves perdidas"], "hashtags": ["#Memoria", "#Neurociencia", "#Salud"]},
+    {"tema": "insomnio_3am", "seed": "por que me despierto a las 3 am", "angulo": "La razón científica por la que te despiertas a la misma hora todas las noches y cómo engañar a tu reloj biológico.", "keywords": ["insomnio", "despertar", "3 am", "dormir", "sueño"], "contextos": ["reloj despertador", "cama oscura", "persona desvelada"], "hashtags": ["#Insomnio", "#Sueño", "#Descanso"]},
+    {"tema": "ansiedad_nudo", "seed": "como calmar la ansiedad rapido", "angulo": "Qué es el nudo en el estómago cuando tienes ansiedad y técnicas neurocientíficas para deshacerlo sin pastillas.", "keywords": ["ansiedad", "estres", "nervios", "calma", "respirar"], "contextos": ["persona respirando", "pecho abstracto", "naturaleza"], "hashtags": ["#Ansiedad", "#Calma", "#SaludMental"]},
+    {"tema": "efecto_mandela", "seed": "que es el efecto mandela", "angulo": "Por qué tu cerebro inventa recuerdos falsos y el extraño fenómeno del efecto Mandela.", "keywords": ["efecto mandela", "falsos recuerdos", "memoria", "sesgo", "cerebro"], "contextos": ["patrones visuales", "ilusión óptica", "neuronas"], "hashtags": ["#EfectoMandela", "#Memoria", "#Ciencia"]},
+    {"tema": "estres_estomago", "seed": "el estres afecta el estomago", "angulo": "Cómo el estrés crónico destruye tu flora intestinal y por qué tu estómago es tu segundo cerebro.", "keywords": ["estres", "estomago", "intestino", "digestion", "cerebro"], "contextos": ["estómago abstracto", "intestino", "microscopio"], "hashtags": ["#Estres", "#Digestion", "#Neurociencia"]},
+    {"tema": "procrastinacion_cerebro", "seed": "por que procrastino", "angulo": "La procrastinación no es pereza: es tu cerebro protegiéndote del miedo al fracaso. Cómo hackearlo.", "keywords": ["procrastinar", "pereza", "habitos", "cerebro", "motivacion"], "contextos": ["persona en laptop", "reloj", "cerebro abstracto"], "hashtags": ["#Procrastinacion", "#Habitos", "#Psicologia"]},
+    {"tema": "azucar_cerebro", "seed": "por que como azucar ansiedad", "angulo": "Por qué tu cerebro te pide azúcar cuando estás ansioso y cómo romper ese ciclo químico de recompensa.", "keywords": ["azucar", "dopamina", "ansiedad", "comida", "cerebro"], "contextos": ["dulces", "cerebro", "quimica abstracta"], "hashtags": ["#Azucar", "#Dopamina", "#Salud"]},
+    {"tema": "soledad_dolor", "seed": "la soledad duele fisicamente", "angulo": "La soledad no es solo emocional: tu cerebro la procesa igual que el dolor físico. Por qué necesitas conexión.", "keywords": ["soledad", "dolor", "cerebro", "conexion", "emociones"], "contextos": ["persona sola", "ventana", "cerebro abstracto"], "hashtags": ["#Soledad", "#Emociones", "#Psicologia"]},
+    {"tema": "multitarea_mito", "seed": "la multitarea es un mito", "angulo": "Por qué tu cerebro no puede hacer dos cosas a la vez y cómo la multitarea te está haciendo perder el 40% de tu productividad.", "keywords": ["multitarea", "concentracion", "cerebro", "foco", "atencion"], "contextos": ["persona estresada", "pantallas", "cerebro"], "hashtags": ["#Multitarea", "#Foco", "#Cerebro"]},
+    {"tema": "efecto_placebo", "seed": "que es el efecto placebo", "angulo": "Cómo tu mente puede curar tu cuerpo: la ciencia detrás del efecto placebo y la conexión mente-cuerpo.", "keywords": ["placebo", "mente", "cuerpo", "salud", "cerebro"], "contextos": ["pastillas abstractas", "cerebro", "cuerpo"], "hashtags": ["#Placebo", "#MenteCuerpo", "#Ciencia"]},
+    {"tema": "sesgo_confirmacion", "seed": "por que solo veo lo que quiero ver", "angulo": "El sesgo de confirmación: por qué tu cerebro busca pruebas de que tienes razón y te hace ignorar la realidad.", "keywords": ["sesgo", "confirmacion", "cerebro", "razonamiento", "psicologia"], "contextos": ["ilusion optica", "patrones", "cerebro"], "hashtags": ["#Sesgos", "#Psicologia", "#Cerebro"]},
+    {"tema": "memoria_olor", "seed": "por que los olores traen recuerdos", "angulo": "Por qué un olor puede transportarte 20 años al pasado al instante: el misterio de la memoria olfativa.", "keywords": ["olor", "memoria", "recuerdos", "cerebro", "olfato"], "contextos": ["perfume", "cerebro", "recuerdos"], "hashtags": ["#Memoria", "#Olfato", "#Cerebro"]},
+    {"tema": "habitos_21_dias", "seed": "mito de los 21 dias para un habito", "angulo": "Por qué el mito de los 21 días para crear un hábito es falso y cuánto tiempo toma realmente en tu cerebro.", "keywords": ["habitos", "21 dias", "cerebro", "rutina", "cambio"], "contextos": ["calendario", "cerebro", "persona haciendo ejercicio"], "hashtags": ["#Habitos", "#Cerebro", "#Productividad"]},
+    {"tema": "tda_adultos", "seed": "tengo deficit de atencion adulto", "angulo": "Cómo saber si tienes déficit de atención en la edad adulta (y por qué se confunde con estrés).", "keywords": ["tda", "deficit atencion", "adultos", "cerebro", "psicologia"], "contextos": ["persona distraida", "cerebro", "libros"], "hashtags": ["#TDAH", "#Atencion", "#SaludMental"]},
+    {"tema": "respiracion_estres", "seed": "como respirar para calmar el estres", "angulo": "El truco de respiración que usan los Navy SEALs para calmar tu sistema nervioso en 60 segundos.", "keywords": ["respiracion", "estres", "calma", "nervios", "tecnica"], "contextos": ["persona respirando", "naturaleza", "pulmones abstractos"], "hashtags": ["#Respiracion", "#Estres", "#Calma"]},
+    {"tema": "cerebro_menopausia", "seed": "por que me siento rara en la menopausia", "angulo": "Los cambios reales en tu cerebro durante la menopausia y por qué la niebla mental no es permanente.", "keywords": ["menopausia", "cerebro", "hormonas", "mujer", "niebla mental"], "contextos": ["mujer pensativa", "cerebro abstracto", "flores"], "hashtags": ["#Menopausia", "#Cerebro", "#Mujer"]},
+    {"tema": "cafeina_ansiedad", "seed": "el cafe me da ansiedad", "angulo": "Por qué el café te dispara la ansiedad a partir de los 40 y cómo la cafeína bloquea tu adenosina.", "keywords": ["cafeina", "ansiedad", "cafe", "cerebro", "energia"], "contextos": ["taza de cafe", "cerebro", "nervios"], "hashtags": ["#Cafeina", "#Ansiedad", "#Cafe"]},
+    {"tema": "sueno_reparador", "seed": "como dormir profundo", "angulo": "Qué hace tu cerebro mientras duermes para limpiar las toxinas que causan el Alzheimer (y cómo lograrlo).", "keywords": ["dormir", "sueño profundo", "cerebro", "toxinas", "alzheimer"], "contextos": ["cama", "cerebro", "galaxia"], "hashtags": ["#Dormir", "#Sueño", "#Alzheimer"]},
+    {"tema": "empatia_espejo", "seed": "por que contagio las emociones", "angulo": "Las neuronas espejo: por qué te contagias de la tristeza o alegría de los demás sin querer.", "keywords": ["empatia", "neuronas espejo", "emociones", "cerebro", "contagio"], "contextos": ["cerebro", "personas conversando", "espejo"], "hashtags": ["#Empatia", "#NeuronasEspejo", "#Psicologia"]},
+    {"tema": "luz_azul_ojos", "seed": "la luz del celular daña mis ojos", "angulo": "Cómo la luz azul de las pantallas altera tu melatonina y envejece tu retina (sin ser alarmista).", "keywords": ["luz azul", "celular", "melatonina", "sueño", "retina"], "contextos": ["celular en la oscuridad", "ojo abstracto", "cerebro"], "hashtags": ["#LuzAzul", "#Sueño", "#Tecnologia"]},
 ]
 
 FORMATOS_NARRACION = [
-    {"nombre": "lista_explicativa_weird", "instruccion": "Formato LISTA DE ASOMBRO CIENTÍFICO. Presenta 5 micro-revelaciones con un dato contraintuitivo, un ejemplo cotidiano y una explicación breve."},
-    {"nombre": "que_pasaria_si", "instruccion": "Formato ESCENARIO HIPOTÉTICO ('¿Qué pasaría si...?'). Desarrolla un escenario imposible pero científicamente fundamentado. Estructura: 1) premisa, 2) consecuencias, 3) lo que dice la ciencia."},
+    {"nombre": "lista_explicativa", "instruccion": "Formato LISTA EDUCATIVA. Presenta 5 micro-revelaciones con un dato práctico, un ejemplo cotidiano y una explicación breve."},
+    {"nombre": "caso_de_estudio", "instruccion": "Formato CASO DE ESTUDIO. Presenta a una persona ficticia con un problema (insomnio, ansiedad) y explica cómo la ciencia lo resuelve."},
     {"nombre": "mito_vs_ciencia", "instruccion": "Formato MITO VS EVIDENCIA. Empieza con una creencia popular. Luego revela lo que la ciencia realmente dice, con estudios y mecanismos concretos."},
-    {"nombre": "anatomia_del_asombro", "instruccion": "Formato ANATOMÍA DEL ASOMBRO. Explora un solo fenómeno desde múltiples ángulos: qué es, cómo funciona, por qué es más extraño de lo que parece."},
-    {"nombre": "experimento_mental", "instruccion": "Formato EXPERIMENTO MENTAL. Plantea un escenario contraintuitivo y guía al espectador paso a paso por lo que la ciencia predice."},
+    {"nombre": "explicacion_cientifica", "instruccion": "Formato EXPLICACIÓN CIENTÍFICA. Explica cómo funciona un mecanismo cerebral de forma sencilla y práctica."},
+    {"nombre": "experimento_mental", "instruccion": "Formato EXPERIMENTO MENTAL. Plantea un escenario cotidiano y guía al espectador paso a paso por lo que la neurociencia predice."},
 ]
 
-PERFILES_NARRADOR = ["divulgador científico con formación en biología", "astrofísico divulgador especializado en cosmología", "neurocientífico especializado en percepción", "microbiólogo con experiencia en divulgación", "físico teórico especializado en escenarios hipotéticos", "biólogo evolutivo especializado en comportamiento humano", "químico divulgador con enfoque en fenómenos cotidianos", "documentalista científico de estilo BBC"]
+PERFILES_NARRADOR = ["psicóloga clínica con consulta privada", "neurocientífica divulgadora", "terapeuta cognitivo-conductual", "coach de hábitos y bienestar", "divulgadora de neurociencia para adultos mayores", "escritora de desarrollo personal"]
 
 # ================= UTILIDADES =================
 def cargar_json(ruta, default):
@@ -166,8 +167,8 @@ def titulo_empieza_igual(titulo):
     for t in data["titulos"][-15:]:
         if t.lower().split()[:3] == primeras3: return True
     tl = titulo.lower()
-    # BLOQUEO EXTREMO DE PALABRAS
-    if "paradoja" in tl or "tierra" in tl or "estornudo" in tl: return True
+    # BLOQUEO EXTREMO DE PALABRAS REPETITIVAS
+    if "paradoja" in tl or "tierra" in tl or "universo" in tl: return True
     if tl.startswith("5 cosas") or tl.startswith("lo que tu") or tl.startswith("por qué nunca"): return True
     return False
 
@@ -213,7 +214,7 @@ def actualizar_rendimiento(youtube, estado):
     except Exception: pass
 
 def elegir_tema(estado, youtube):
-    recientes = estado["temas_recientes"][-15:] # MEMORIA MÁS LARGA (antes 6)
+    recientes = estado["temas_recientes"][-15:] 
     pool = [t for t in TEMAS if t["tema"] not in recientes] or TEMAS[:]
     
     # Evitar repetir temas bloqueados
@@ -224,15 +225,15 @@ def elegir_tema(estado, youtube):
     return elegido
 
 # ================= TÍTULOS Y PLAN =================
-GANCHOS = ["nunca", "nadie", "jamás", "solo", "prohibido", "secreto", "escuché", "vi ", "descubrí", "encontré", "sobreviví", "trabajé", "entré", "confieso", "recuerdo", "desapareció", "apareció", "cambió", "por qué", "cómo", "noche", "oscuridad"]
+GANCHOS = ["nunca", "nadie", "jamás", "solo", "prohibido", "secreto", "escuché", "vi ", "descubrí", "encontré", "sobreviví", "trabajé", "entré", "confieso", "recuerdo", "desapareció", "apareció", "cambió", "por qué", "cómo", "noche", "oscuridad", "cerebro", "cuerpo", "memoria"]
 PROHIBIDAS = ["testimonio real", "caso real", "100% real", "verídico", "evidencia", "pruebas", "autoridades", "filtrado"]
-GENERICAS = ["misterio", "leyenda", "relato", "caso", "historia de terror"]
+GENERICAS = ["misterio", "leyenda", "relato", "caso", "historia de terror", "paradoja", "tierra", "universo"]
 SIGLAS_INTOCABLES = {"ADN", "ARN", "NASA", "ONU", "IA", "EEUU", "COVID", "VIH", "SIDA", "OVNI", "PIB", "UE", "OMS", "POV", "TDAH", "OCD", "IQ", "CI", "FGR", "CIA", "FBI", "DEA", "DNI", "GPS", "CCTV", "USB", "LED", "RIP"}
 
 def limpiar_titulo(t):
     t = t.strip().strip('"').strip("'"); t = re.sub(r"\s+", " ", t)
     t = re.sub(r"\b(19|20)\d{2}\b", "", t)
-    t = re.sub(r"\s*[-|–]\s*relato de terror\s*$", "", t, flags=re.I).rstrip(".")
+    t = re.sub(r"\s*[-|–]\s*relato\s*$", "", t, flags=re.I).rstrip(".")
     palabras = t.split(); caps = [w for w in palabras if len(re.sub(r"\W", " ", w)) >= 3 and w.isupper() and w not in SIGLAS_INTOCABLES]
     if len(caps) > 3:
         keep = set(caps[:2]) | SIGLAS_INTOCABLES; palabras = [w if (not w.isupper() or w in keep or len(w) < 3) else w.capitalize() for w in palabras]
@@ -264,7 +265,7 @@ def elegir_titulo(candidatos):
 
 def elegir_texto_portada(opciones, titulo):
     pt = set(re.findall(r"\w+", titulo.lower())); mejor = None
-    fallbacks = ["NO SUBAS", "PROHIBIDO", "EL SECRETO", "NO ENTRES", "OCULTAN", "NO MIRES", "PELIGRO", "CUIDADO", "ALERTA"]
+    fallbacks = ["NO SUBAS", "PROHIBIDO", "EL SECRETO", "NO ENTRES", "OCULTAN", "NO MIRES", "PELIGRO", "CUIDADO", "ALERTA", "TU CEREBRO", "ANSIEDAD", "3 AM"]
     for o in opciones or []:
         if not isinstance(o, str): continue
         o = re.sub(r"[^\w¿?¡! ]", "", o).strip().upper()
@@ -273,15 +274,15 @@ def elegir_texto_portada(opciones, titulo):
         if not 1 <= len(w) <= 4: continue
         solape = len({x.lower() for x in w} & pt) / len(w)
         sc = (3 if len(w) in (2, 3) else 1) - 2 * solape + (1 if "?" in o else 0)
-        if any(x in o for x in ["SECRETO", "PROHIBIDO", "NADIE", "OCULTAN"]): sc += 5
+        if any(x in o for x in ["SECRETO", "PROHIBIDO", "NADIE", "OCULTAN", "CEREBRO"]): sc += 5
         if mejor is None or sc > mejor[0]: mejor = (sc, o)
     return mejor[1] if mejor else random.choice(fallbacks)
 
-ESQUEMA_PLAN = "{\n \"titulos\": [\"8 títulos de 45-68 caracteres. PROHIBIDO USAR AÑOS, 'PARADOJA' O 'TIERRA'.\"],\n \"tema_central\": \"...\", \"dato_weird\": \"...\", \"gancho\": \"1-2 frases\",\n \"resumen\": \"sinopsis\", \"palabras_clave\": [\"5 keywords SEO\"], \"palabras_portada\": [\"3 opciones MAYÚSCULAS\"],\n \"miniatura_escena\": \"4-6 palabras inglés\", \"descripcion_gancho\": \"2 líneas\", \"titulo_short\": \"máx 55 caracteres\",\n \"pregunta_comentario\": \"pregunta\", \"tags\": [\"15 tags\"], \"puntos\": [{\"titulo\": \"2-4 palabras\", \"resumen\": \"qué pasa\"}]\n}"
+ESQUEMA_PLAN = "{\n \"titulos\": [\"8 títulos de 45-68 caracteres. PROHIBIDO USAR AÑOS, 'PARADOJA', 'TIERRA' O 'UNIVERSO'. Usa fórmulas como 'Por qué olvidas...', 'Qué le pasa a tu cerebro cuando...', 'El error que cometes al...'.\"],\n \"tema_central\": \"...\", \"dato_weird\": \"...\", \"gancho\": \"1-2 frases\",\n \"resumen\": \"sinopsis\", \"palabras_clave\": [\"5 keywords SEO\"], \"palabras_portada\": [\"3 opciones MAYÚSCULAS\"],\n \"miniatura_escena\": \"4-6 palabras inglés\", \"descripcion_gancho\": \"2 líneas\", \"titulo_short\": \"máx 55 caracteres\",\n \"pregunta_comentario\": \"pregunta\", \"tags\": [\"15 tags\"], \"puntos\": [{\"titulo\": \"2-4 palabras\", \"resumen\": \"qué pasa\"}]\n}"
 
 def generar_plan(tema, contexto, sugerencias, titulos_previos, formato, perfil):
     prev = "\n".join(f"- {t}" for t in titulos_previos) or "Ninguno"; sug  = "\n".join(f"- {s}" for s in sugerencias) or "Ninguna"
-    prompt = f"Eres showrunner de CIENCIA. Guion de ~9 min, {NUM_PUNTOS} puntos.\nTEMA: {tema['tema']} | ÁNGULO: {tema['angulo']} | CONTEXTO: {contexto}\nFORMATO: {formato['nombre'].upper()} {formato['instruccion']}\nPERFIL: {perfil}\nBÚSQUEDAS: {sug}\nTÍTULOS YA PUBLICADOS: {prev}\nREGLA ESTRICTA: Genera 8 títulos. PROHIBIDO USAR LA PALABRA 'PARADOJA' O 'TIERRA'.\nSOLO JSON: {ESQUEMA_PLAN}"
+    prompt = f"Eres showrunner de PSICOLOGÍA Y NEUROCIENCIA para adultos. Guion de ~9 min, {NUM_PUNTOS} puntos.\nTEMA: {tema['tema']} | ÁNGULO: {tema['angulo']} | CONTEXTO: {contexto}\nFORMATO: {formato['nombre'].upper()} {formato['instruccion']}\nPERFIL: {perfil}\nBÚSQUEDAS: {sug}\nTÍTULOS YA PUBLICADOS: {prev}\nREGLA ESTRICTA: Genera 8 títulos. PROHIBIDO USAR LA PALABRA 'PARADOJA', 'TIERRA' O 'UNIVERSO'. Usa keywords de búsqueda real (memoria, ansiedad, sueño, cerebro).\nSOLO JSON: {ESQUEMA_PLAN}"
     txt = llm(prompt, temperature=0.95, max_tokens=2800, json_mode=True); plan = parsear_json(txt)
     if not (isinstance(plan.get("titulos"), list) and len(plan["titulos"]) >= 3 and isinstance(plan.get("puntos"), list) and len(plan["puntos"]) >= NUM_PUNTOS and plan.get("gancho") and plan.get("palabras_portada") and plan.get("dato_weird")): raise ValueError("plan incompleto")
     return plan
@@ -296,7 +297,7 @@ def generar_puntos(plan, tema, contexto):
     for i, punto in enumerate(puntos):
         previo = textos[-1][-600:] if textos else ""
         extra = f"Empieza EXACTAMENTE con: \"{plan['gancho']}\" e INTEGRA el dato '{dato_w}'." if i == 0 else (f"Cierra con una síntesis. Menciona '{dato_w}'." if i == len(puntos) - 1 else f"Cliffhanger. Menciona '{dato_w}'.")
-        prompt = f"Escribe el PUNTO {i+1} de {len(puntos)} de un documental científico.\nFORMATO: {nombre_fmt.upper()} {formato}\nNARRADOR: {perfil} | TEMA: {tema['angulo']} | DATO: {dato_w}\nÍNDICE: {indice}\nESTE PUNTO: {punto.get('titulo', '')}\n{extra}\nFINAL ANTERIOR: {previo}\nREGLAS: 320-400 palabras. Español neutro. METÁFORA COTIDIANA. ASOMBRO + CERCANÍA. SOLO texto."
+        prompt = f"Escribe el PUNTO {i+1} de {len(puntos)} de un documental de neurociencia.\nFORMATO: {nombre_fmt.upper()} {formato}\nNARRADOR: {perfil} | TEMA: {tema['angulo']} | DATO: {dato_w}\nÍNDICE: {indice}\nESTE PUNTO: {punto.get('titulo', '')}\n{extra}\nFINAL ANTERIOR: {previo}\nREGLAS: 320-400 palabras. Español neutro. METÁFORA COTIDIANA. PRÁCTICO Y CERCANO. SOLO texto."
         texto = None
         for intento in range(3):
             t = llm(prompt, temperature=0.85, max_tokens=1000); t = limpiar_texto_narracion(t) if t else ""
@@ -445,7 +446,7 @@ def planificar_visuales(segs, tema):
     out = [None] * len(segs)
     for ini in range(0, len(segs), 15):
         lote = segs[ini:ini + 15]; listado = "\n".join(f"{j+1}. {s['texto'][:250]}" for j, s in enumerate(lote))
-        prompt = f"Eres director de fotografía de ciencia. Para CADA fragmento devuelve DOS prompts EN INGLÉS:\n1. 'flux': 5-8 palabras abstractas (ej: glowing cells macro).\n2. 'pexels': 3-5 palabras concretas (ej: person shivering cold dark).\nTema: {tema['tema']}\nFragmentos:\n{listado}\nSOLO JSON: {{\"consultas\": [{{\"flux\": \"...\", \"pexels\": \"...\"}}]}} con {len(lote)} elementos."
+        prompt = f"Eres director de fotografía de psicología. Para CADA fragmento devuelve DOS prompts EN INGLÉS:\n1. 'flux': 5-8 palabras abstractas (ej: glowing brain neurons macro).\n2. 'pexels': 3-5 palabras concretas (ej: stressed woman touching head).\nTema: {tema['tema']}\nFragmentos:\n{listado}\nSOLO JSON: {{\"consultas\": [{{\"flux\": \"...\", \"pexels\": \"...\"}}]}} con {len(lote)} elementos."
         lista = []
         try: lista = parsear_json(llm(prompt, 0.5, 1200, json_mode=True)).get("consultas", [])
         except Exception: pass
@@ -453,7 +454,7 @@ def planificar_visuales(segs, tema):
             item = lista[j] if j < len(lista) and isinstance(lista[j], dict) else {}
             q_flux = " ".join(re.sub(r"[^a-zA-Z ]", " ", str(item.get("flux", ""))).split()[:8])
             q_pex = " ".join(re.sub(r"[^a-zA-Z ]", " ", str(item.get("pexels", ""))).split()[:5])
-            out[ini + j] = {"flux": q_flux if len(q_flux) > 10 else "abstract scientific visualization glowing cells dark", "pexels": q_pex if len(q_pex) > 6 else "person dark night cold"}
+            out[ini + j] = {"flux": q_flux if len(q_flux) > 10 else "abstract scientific visualization glowing brain dark", "pexels": q_pex if len(q_pex) > 6 else "person thinking dark night"}
     return out
 
 # ================= RENDER Y MINIATURAS =================
@@ -538,7 +539,7 @@ def obtener_fuente(size, font_idx=0):
 
 def buscar_rostro_terror_pexels(query_base=""):
     if not PEXELS_API_KEY: return None
-    queries = ["shocked man face dark", "surprised woman portrait dark", "scared face low light", "person looking amazed", "confused face portrait", "curious person face dark"]
+    queries = ["shocked woman face dark", "surprised woman portrait dark", "scared face low light", "person looking amazed", "confused face portrait", "curious woman face dark", "stressed woman touching head"]
     random.shuffle(queries)
     for q in queries[:4]:
         try:
@@ -552,7 +553,7 @@ def buscar_rostro_terror_pexels(query_base=""):
 
 def buscar_cuerpo_terror_pexels(query_base=""):
     if not PEXELS_API_KEY: return None
-    queries = ["person touching head stressed", "hands touching skin dramatic", "silhouette person standing dark", "body closeup skin texture", "hand touching cold ice"]
+    queries = ["woman touching head stressed", "hands touching skin dramatic", "silhouette person standing dark", "body closeup skin texture", "hand touching cold ice", "woman looking out window"]
     random.shuffle(queries)
     for q in queries[:4]:
         try:
@@ -657,13 +658,13 @@ def _sanitizar_tags(tags, max_tags=35, max_chars_tag=45, max_words=6):
 def construir_tags(plan, tema, sugerencias):
     nombre_tema = _ascii_tag_yt(tema["tema"].replace("_", " "))
     exactos = list(plan.get("tags", []))[:15]
-    broad = ["ciencia", "divulgacion cientifica", "datos curiosos", "ciencia weird", "cuerpo humano", "universo", "neurociencia"]
-    long_tail = [f"que hay en {nombre_tema}", f"como funciona {nombre_tema}", f"el secreto de {nombre_tema}", f"la ciencia de {nombre_tema}"]
+    broad = ["psicologia", "neurociencia", "salud mental", "datos curiosos", "cerebro", "bienestar", "autoayuda"]
+    long_tail = [f"que pasa en tu cerebro con {nombre_tema}", f"como mejorar {nombre_tema}", f"el secreto de {nombre_tema}", f"la ciencia de {nombre_tema}"]
     todos = exactos + broad + long_tail + list(sugerencias)[:10] + list(tema["keywords"])[:5]
     return _sanitizar_tags(todos, max_tags=35, max_chars_tag=45, max_words=6)
 
 def construir_hashtags(tema, plan):
-    hs = ["#Ciencia", "#DivulgacionCientifica"] + tema.get("hashtags", [])[:2] + ["#DatosCuriosos"]
+    hs = ["#Psicologia", "#Neurociencia"] + tema.get("hashtags", [])[:2] + ["#SaludMental"]
     return " ".join(list(dict.fromkeys(hs))[:5])
 
 def construir_descripcion(plan, tema, caps_ts, sugerencias, hashtags):
@@ -816,7 +817,7 @@ def main():
     VOZ_CANAL = seleccionar_voz_semana(estado); estilo_semana = random.choice(["miedo_rojo", "advertencia_amarillo", "misterio_blanco", "shock_cyan", "secreto_naranja"])
     
     print("=" * 70)
-    print("🧬 CHISPAS INQUIETAS - BOT v10.0 ANTI-LOOP")
+    print("🧠 CHISPAS INQUIETAS - BOT v11.0 (PSICOLOGÍA PRÁCTICA)")
     print(f"📅 {datetime.now(TZ):%Y-%m-%d %H:%M} | 🎤 {VOZ_CANAL['voz']} ({VOZ_CANAL['rate']}, {VOZ_CANAL['tono']}) | 🎬 videos: {USAR_IMAGENES_IA}")
     print("=" * 70)
 
@@ -825,7 +826,7 @@ def main():
     formato = random.choice(FORMATOS_NARRACION); perfil = random.choice(PERFILES_NARRADOR)
     print(f"🎭 Formato: {formato['nombre']} | Narrador: {perfil}")
 
-    sugerencias = list(dict.fromkeys(sugerencias_youtube(tema["seed"]) + sugerencias_youtube("ciencia " + tema["keywords"][0])))[:10]
+    sugerencias = list(dict.fromkeys(sugerencias_youtube(tema["seed"]) + sugerencias_youtube("psicologia " + tema["keywords"][0])))[:10]
     fondo = seleccionar_fondo(estado); titulos_previos = cargar_json(TITULOS_FILE, {"titulos": []})["titulos"][-20:]
 
     plan = titulo = None
