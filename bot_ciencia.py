@@ -18,9 +18,6 @@ TZ = ZoneInfo("America/Mexico_City")
 DEEPSEEK_API_KEY = os.getenv("DEEPSEEK_API_KEY")
 DEEPSEEK_MODEL = os.getenv("DEEPSEEK_MODEL", "deepseek-chat")
 DEEPSEEK_URL = "https://api.deepseek.com/v1/chat/completions"
-CLOUDFLARE_ACCOUNT_ID = os.getenv("CLOUDFLARE_ACCOUNT_ID")
-CLOUDFLARE_API_TOKEN = os.getenv("CLOUDFLARE_API_TOKEN")
-CLOUDFLARE_MODEL = "@cf/black-forest-labs/flux-1-schnell"
 PEXELS_API_KEY = os.getenv("PEXELS_API_KEY")
 YOUTUBE_USER_TOKEN = json.loads(os.getenv("YOUTUBE_USER_TOKEN") or "{}")
 PLAYLIST_ID = os.getenv("YOUTUBE_PLAYLIST_ID", "")
@@ -49,20 +46,11 @@ HORA_SHORT_2 = int(os.getenv("HORA_SHORT_2", "21"))
 VARIACION_MINUTOS_SHORT_2 = int(os.getenv("VARIACION_MINUTOS_SHORT_2", "60"))
 INTERVALO_MIN_HORAS = float(os.getenv("INTERVALO_MIN_HORAS", "48"))
 ACTIVAR_DISCLOSURE_IA = True
-OUTLIERS_FILE = "outliers_cache.json"
-OUTLIER_MAX_SUBS = int(os.getenv("OUTLIER_MAX_SUBS", "50000"))
-OUTLIER_MIN_RATIO = float(os.getenv("OUTLIER_MIN_RATIO", "3.5"))
-OUTLIER_CACHE_HORAS = int(os.getenv("OUTLIER_CACHE_HORAS", "24"))
-
-IDENTIDAD_VISUAL = {"estilos_rotacion": ["miedo_rojo", "advertencia_amarillo", "misterio_blanco", "shock_cyan", "secreto_naranja"]}
-DISCLOSURE_TEXT = "\n\n⚠️ Este contenido es un documental científico elaborado con asistencia de Inteligencia Artificial para la narración y visualizaciones. La información está basada en fuentes científicas y tiene fines exclusivamente educativos."
 
 VOCES_ROTACION = [
     {"voz": "es-MX-JorgeNeural", "estilo": "narrativo_masculino"}, {"voz": "es-MX-DaliaNeural", "estilo": "narrativo_femenino"},
     {"voz": "es-ES-AlvaroNeural", "estilo": "dramatico_es"}, {"voz": "es-MX-ManuelNeural", "estilo": "conversacional"},
-    {"voz": "es-CO-GonzaloNeural", "estilo": "suspenso_colombiano"}, {"voz": "es-US-AlonsoNeural", "estilo": "rapido_neutro"},
-    {"voz": "es-AR-TomasNeural", "estilo": "argentino_intenso"}, {"voz": "es-MX-DaliaNeural", "estilo": "susurro_femenino"},
-    {"voz": "es-ES-ElviraNeural", "estilo": "femenino_es"}, {"voz": "es-CL-LorenzoNeural", "estilo": "chileno_narrador"}
+    {"voz": "es-CO-GonzaloNeural", "estilo": "suspenso_colombiano"}, {"voz": "es-US-AlonsoNeural", "estilo": "rapido_neutro"}
 ]
 VOZ_CANAL = {"voz": "es-MX-JorgeNeural", "tono": "-2Hz", "rate": "+5%"}
 VOCES_RESPALDO = ["es-MX-JorgeNeural", "es-US-AlonsoNeural", "es-ES-AlvaroNeural", "es-CO-GonzaloNeural", "es-MX-DaliaNeural"]
@@ -117,7 +105,7 @@ def guardar_json(ruta, data):
 
 def cargar_estado():
     estado = cargar_json(ESTADO_FILE, {})
-    estado.setdefault("ultimos_fondos", []); estado.setdefault("videos", []); estado.setdefault("temas_recientes", []); estado.setdefault("layouts_usados", [])
+    estado.setdefault("ultimos_fondos", []); estado.setdefault("videos", []); estado.setdefault("temas_recientes", []); estado.setdefault("shorts_recientes", [])
     return estado
 
 def parsear_json(texto):
@@ -151,11 +139,11 @@ def descargar(url, ruta, max_bytes=20 * 1024 * 1024):
             with open(ruta, "wb") as f:
                 for chunk in r.iter_content(1 << 16):
                     total += len(chunk)
-                    if total > max_bytes: raise ValueError("archivo demasiado grande")
+                    if total > max_bytes: raise ValueError("grande")
                     f.write(chunk)
             return os.path.getsize(ruta) > 1000
     except Exception as e:
-        print(f"⚠️ Descarga fallida: {e}")
+        print(f"⚠️ Descarga: {e}")
         if os.path.exists(ruta): os.remove(ruta)
         return False
 
@@ -173,16 +161,14 @@ def titulo_ya_publicado(titulo):
     return False
 
 def titulo_empieza_igual(titulo):
-    # POLICÍA DE TÍTULOS: Bloquea prefijos repetitivos
     data = cargar_json(TITULOS_FILE, {"titulos": []})
     primeras3 = titulo.lower().split()[:3]
     for t in data["titulos"][-15:]:
         if t.lower().split()[:3] == primeras3: return True
-    
-    # Bloqueo duro de fórmulas de la captura
     tl = titulo.lower()
-    if tl.startswith("5 cosas") or tl.startswith("lo que tu") or tl.startswith("por qué nunca") or tl.startswith("si la tierra"):
-        return True
+    # BLOQUEO EXTREMO DE PALABRAS
+    if "paradoja" in tl or "tierra" in tl or "estornudo" in tl: return True
+    if tl.startswith("5 cosas") or tl.startswith("lo que tu") or tl.startswith("por qué nunca"): return True
     return False
 
 def guardar_titulo(titulo):
@@ -226,56 +212,31 @@ def actualizar_rendimiento(youtube, estado):
             if v.get("id") in vistas: v["vistas"] = vistas[v["id"]]
     except Exception: pass
 
-def detectar_outliers(youtube, keyword, max_subs=OUTLIER_MAX_SUBS, min_ratio=OUTLIER_MIN_RATIO, days=180, cache_h=OUTLIER_CACHE_HORAS):
-    if youtube is None: return []
-    cache = cargar_json(OUTLIERS_FILE, {})
-    key = f"{keyword}|{max_subs}|{min_ratio}"
-    if key in cache and (time.time() - cache[key].get("ts", 0)) < cache_h * 3600: return cache[key]["items"]
-    try:
-        desde = (datetime.now(timezone.utc) - timedelta(days=days)).strftime("%Y-%m-%dT%H:%M:%SZ")
-        s = youtube.search().list(part="id,snippet", q=keyword, type="video", order="viewCount", publishedAfter=desde, relevanceLanguage="es", regionCode="MX", maxResults=25).execute()
-        vids = [i["id"]["videoId"] for i in s.get("items", [])]
-        if not vids: return []
-        v_resp = youtube.videos().list(part="statistics,snippet", id=",".join(vids)).execute()
-        ch_ids, rows = set(), []
-        for v in v_resp.get("items", []):
-            ch = v["snippet"]["channelId"]; ch_ids.add(ch)
-            vistas = int(v["statistics"].get("viewCount", 0)); likes = int(v["statistics"].get("likeCount", 0))
-            if vistas > 1000 and (likes / vistas) < 0.01: continue # ENGAGED VIEWS FILTER
-            rows.append({"video_id": v["id"], "title": v["snippet"]["title"], "channel_id": ch, "channel_title": v["snippet"]["channelTitle"], "views": vistas})
-        subs_map = {}
-        for chunk in _chunks(list(ch_ids), 50):
-            c = youtube.channels().list(part="statistics", id=",".join(chunk)).execute()
-            for item in c.get("items", []): subs_map[item["id"]] = int(item["statistics"].get("subscriberCount", 0))
-        out = []
-        for r in rows:
-            subs = subs_map.get(r["channel_id"], 0)
-            if subs == 0 or subs > max_subs: continue
-            ratio = r["views"] / max(subs, 1)
-            if ratio >= min_ratio: out.append({**r, "subs": subs, "ratio": round(ratio, 1)})
-        out.sort(key=lambda x: x["ratio"], reverse=True); out = out[:8]
-        cache[key] = {"ts": time.time(), "items": out}; guardar_json(OUTLIERS_FILE, cache)
-        return out
-    except Exception: return []
-
 def elegir_tema(estado, youtube):
-    recientes = estado["temas_recientes"][-10:] # MEMORIA MÁS LARGA (antes 6)
+    recientes = estado["temas_recientes"][-15:] # MEMORIA MÁS LARGA (antes 6)
     pool = [t for t in TEMAS if t["tema"] not in recientes] or TEMAS[:]
-    candidatos = random.sample(pool, min(5, len(pool)))
-    return random.choice(candidatos)
+    
+    # Evitar repetir temas bloqueados
+    pool = [t for t in pool if t["tema"] not in ["tierra_se_detiene", "estornudo_peligro", "adn_neandertal"]]
+    if not pool: pool = TEMAS[:]
+
+    elegido = random.choice(pool)
+    return elegido
 
 # ================= TÍTULOS Y PLAN =================
 GANCHOS = ["nunca", "nadie", "jamás", "solo", "prohibido", "secreto", "escuché", "vi ", "descubrí", "encontré", "sobreviví", "trabajé", "entré", "confieso", "recuerdo", "desapareció", "apareció", "cambió", "por qué", "cómo", "noche", "oscuridad"]
 PROHIBIDAS = ["testimonio real", "caso real", "100% real", "verídico", "evidencia", "pruebas", "autoridades", "filtrado"]
-GENERICAS = ["misterio", "leyenda", "relato", "caso", "historia de terror", "5 cosas", "por qué nunca"]
+GENERICAS = ["misterio", "leyenda", "relato", "caso", "historia de terror"]
 SIGLAS_INTOCABLES = {"ADN", "ARN", "NASA", "ONU", "IA", "EEUU", "COVID", "VIH", "SIDA", "OVNI", "PIB", "UE", "OMS", "POV", "TDAH", "OCD", "IQ", "CI", "FGR", "CIA", "FBI", "DEA", "DNI", "GPS", "CCTV", "USB", "LED", "RIP"}
 
 def limpiar_titulo(t):
-    t = t.strip().strip('"').strip("'"); t = re.sub(r"\s+", " ", t); t = re.sub(r"\s*[-|–]\s*relato de terror\s*$", "", t, flags=re.I).rstrip(".")
+    t = t.strip().strip('"').strip("'"); t = re.sub(r"\s+", " ", t)
+    t = re.sub(r"\b(19|20)\d{2}\b", "", t)
+    t = re.sub(r"\s*[-|–]\s*relato de terror\s*$", "", t, flags=re.I).rstrip(".")
     palabras = t.split(); caps = [w for w in palabras if len(re.sub(r"\W", " ", w)) >= 3 and w.isupper() and w not in SIGLAS_INTOCABLES]
     if len(caps) > 3:
         keep = set(caps[:2]) | SIGLAS_INTOCABLES; palabras = [w if (not w.isupper() or w in keep or len(w) < 3) else w.capitalize() for w in palabras]
-    return " ".join(palabras)
+    return " ".join(palabras).replace("  ", " ").strip()
 
 def puntuar_titulo(t):
     s, n, tl = 0, len(t), t.lower()
@@ -285,9 +246,10 @@ def puntuar_titulo(t):
     elif n > 95 or n < 25: s -= 8
     else: s -= 2
     s += min(8, sum(1 for g in GANCHOS if g in tl) * 2)
-    if re.search(r"\d", t): s += 3
+    if re.search(r"\b(19|20)\d{2}\b", t): s -= 15
+    elif re.search(r"\d", t): s += 3
     if any(p in tl for p in PROHIBIDAS): s -= 8
-    if any(tl.startswith(g) for g in GENERICAS): s -= 20
+    if any(tl.startswith(g) for g in GENERICAS): s -= 6
     return s
 
 def elegir_titulo(candidatos):
@@ -305,7 +267,9 @@ def elegir_texto_portada(opciones, titulo):
     fallbacks = ["NO SUBAS", "PROHIBIDO", "EL SECRETO", "NO ENTRES", "OCULTAN", "NO MIRES", "PELIGRO", "CUIDADO", "ALERTA"]
     for o in opciones or []:
         if not isinstance(o, str): continue
-        o = re.sub(r"[^\w¿?¡! ]", "", o).strip().upper(); w = o.split()
+        o = re.sub(r"[^\w¿?¡! ]", "", o).strip().upper()
+        if re.search(r"\b(19|20)\d{2}\b", o): continue 
+        w = o.split()
         if not 1 <= len(w) <= 4: continue
         solape = len({x.lower() for x in w} & pt) / len(w)
         sc = (3 if len(w) in (2, 3) else 1) - 2 * solape + (1 if "?" in o else 0)
@@ -313,12 +277,12 @@ def elegir_texto_portada(opciones, titulo):
         if mejor is None or sc > mejor[0]: mejor = (sc, o)
     return mejor[1] if mejor else random.choice(fallbacks)
 
-ESQUEMA_PLAN = "{\n \"titulos\": [\"8 títulos de 45-68 caracteres. CADA TÍTULO DEBE TENER UNA ESTRUCTURA SINTÁCTICA COMPLETAMENTE DISTINTA.\"],\n \"tema_central\": \"descripción breve\", \"dato_weird\": \"dato más extraño\", \"gancho\": \"1-2 frases\",\n \"resumen\": \"sinopsis\", \"palabras_clave\": [\"5 keywords SEO\"], \"palabras_portada\": [\"3 opciones MAYÚSCULAS\"],\n \"miniatura_escena\": \"4-6 palabras inglés\", \"descripcion_gancho\": \"2 líneas\", \"titulo_short\": \"máx 55 caracteres\",\n \"pregunta_comentario\": \"pregunta\", \"tags\": [\"15 tags\"], \"puntos\": [{\"titulo\": \"2-4 palabras\", \"resumen\": \"qué pasa\"}]\n}"
+ESQUEMA_PLAN = "{\n \"titulos\": [\"8 títulos de 45-68 caracteres. PROHIBIDO USAR AÑOS, 'PARADOJA' O 'TIERRA'.\"],\n \"tema_central\": \"...\", \"dato_weird\": \"...\", \"gancho\": \"1-2 frases\",\n \"resumen\": \"sinopsis\", \"palabras_clave\": [\"5 keywords SEO\"], \"palabras_portada\": [\"3 opciones MAYÚSCULAS\"],\n \"miniatura_escena\": \"4-6 palabras inglés\", \"descripcion_gancho\": \"2 líneas\", \"titulo_short\": \"máx 55 caracteres\",\n \"pregunta_comentario\": \"pregunta\", \"tags\": [\"15 tags\"], \"puntos\": [{\"titulo\": \"2-4 palabras\", \"resumen\": \"qué pasa\"}]\n}"
 
 def generar_plan(tema, contexto, sugerencias, titulos_previos, formato, perfil):
     prev = "\n".join(f"- {t}" for t in titulos_previos) or "Ninguno"; sug  = "\n".join(f"- {s}" for s in sugerencias) or "Ninguna"
-    prompt = f"Eres showrunner de un canal de DIVULGACIÓN CIENTÍFICA. Diseña el PLAN de un video de ~9-11 minutos, con {NUM_PUNTOS} puntos.\nTEMA: {tema['tema']} | ÁNGULO: {tema['angulo']} | CONTEXTO: {contexto}\nFORMATO: {formato['nombre'].upper()} {formato['instruccion']}\nPERFIL: {perfil}\nBÚSQUEDAS: {sug}\nTÍTULOS YA PUBLICADOS: {prev}\nREGLA ESTRICTA: Genera 8 títulos. NO REPITAS ESTRUCTURAS. Si usas 'Por qué', el siguiente debe ser una afirmación, etc. NO USES '5 cosas' ni 'Lo que tu cuerpo'.\nSOLO JSON: {ESQUEMA_PLAN}"
-    txt = llm(prompt, temperature=0.9, max_tokens=2800, json_mode=True); plan = parsear_json(txt)
+    prompt = f"Eres showrunner de CIENCIA. Guion de ~9 min, {NUM_PUNTOS} puntos.\nTEMA: {tema['tema']} | ÁNGULO: {tema['angulo']} | CONTEXTO: {contexto}\nFORMATO: {formato['nombre'].upper()} {formato['instruccion']}\nPERFIL: {perfil}\nBÚSQUEDAS: {sug}\nTÍTULOS YA PUBLICADOS: {prev}\nREGLA ESTRICTA: Genera 8 títulos. PROHIBIDO USAR LA PALABRA 'PARADOJA' O 'TIERRA'.\nSOLO JSON: {ESQUEMA_PLAN}"
+    txt = llm(prompt, temperature=0.95, max_tokens=2800, json_mode=True); plan = parsear_json(txt)
     if not (isinstance(plan.get("titulos"), list) and len(plan["titulos"]) >= 3 and isinstance(plan.get("puntos"), list) and len(plan["puntos"]) >= NUM_PUNTOS and plan.get("gancho") and plan.get("palabras_portada") and plan.get("dato_weird")): raise ValueError("plan incompleto")
     return plan
 
@@ -610,7 +574,6 @@ def dividir_lineas(palabras):
 
 def crear_miniatura_ciencia(img_path, texto, salida, font_idx, forzar_layout=None):
     TW, TH = 1280, 720
-    # POLICÍA DE LAYOUTS: Forzamos variedad. Si no se fuerza, elegimos uno.
     layout = forzar_layout if forzar_layout else random.choice([1, 2, 3, 4])
     try:
         if img_path and os.path.exists(img_path):
@@ -622,13 +585,13 @@ def crear_miniatura_ciencia(img_path, texto, salida, font_idx, forzar_layout=Non
         img = ImageEnhance.Contrast(img).enhance(1.35); img = ImageEnhance.Color(img).enhance(1.25); img = ImageEnhance.Sharpness(img).enhance(2.3); img = ImageEnhance.Brightness(img).enhance(1.15)
         grad = Image.new("L", (TW, TH), 0); gd = ImageDraw.Draw(grad)
         
-        if layout == 1: # Texto Derecha
+        if layout == 1: 
             for x in range(TW): gd.line([(x, 0), (x, TH)], fill=int(200 * max(0, min(1, (x / TW - 0.40) / 0.60))))
-        elif layout == 2: # Texto Izquierda
+        elif layout == 2: 
             for x in range(TW): gd.line([(x, 0), (x, TH)], fill=int(200 * max(0, min(1, ((TW-x) / TW - 0.40) / 0.60))))
-        elif layout == 3: # Texto Abajo
+        elif layout == 3: 
             for y in range(TH): gd.line([(0, y), (TW, y)], fill=int(200 * max(0, min(1, (y / TH - 0.35) / 0.65))))
-        else: # Texto Arriba
+        else: 
             for y in range(TH): gd.line([(0, y), (TW, y)], fill=int(200 * max(0, min(1, ((TH-y) / TH - 0.35) / 0.65))))
             
         img = Image.composite(Image.new("RGB", (TW, TH), (0, 0, 0)), img, grad)
@@ -747,17 +710,10 @@ def deberia_publicar(estado):
     except ValueError: pass
     return True
 
-def proximo_slot_batch():
-    ahora = datetime.now(TZ); slot_mas_temprano_hoy = ahora.replace(hour=HORA_LARGO, minute=0, second=0, microsecond=0) - timedelta(minutes=VARIACION_MINUTOS_LARGO)
-    dia_base = (ahora + timedelta(days=1)).date() if slot_mas_temprano_hoy - ahora < timedelta(minutes=10) else ahora.date()
-    dia_dt = datetime.combine(dia_base, datetime.min.time()).replace(tzinfo=TZ)
-    def slot(hora, variacion, offset=0): return dia_dt.replace(hour=hora, minute=0) + timedelta(minutes=random.randint(-variacion, variacion) + offset)
-    slot_largo = slot(HORA_LARGO, VARIACION_MINUTOS_LARGO); slot_short1 = slot(HORA_SHORT_1, VARIACION_MINUTOS_SHORT_1, offset=15); slot_short2 = slot(HORA_SHORT_2, VARIACION_MINUTOS_SHORT_2, offset=15)
-    ahora_min = ahora + timedelta(minutes=15)
-    if slot_largo < ahora_min: slot_largo = ahora_min + timedelta(minutes=30)
-    if slot_short1 < ahora_min: slot_short1 = ahora_min + timedelta(minutes=45)
-    if slot_short2 < ahora_min: slot_short2 = ahora_min + timedelta(minutes=60)
-    return slot_largo, slot_short1, slot_short2
+def proximo_slot():
+    ahora = datetime.now(TZ); slot = ahora.replace(hour=HORA_PICO, minute=0, second=0, microsecond=0)
+    if slot - ahora < timedelta(minutes=10): slot += timedelta(days=1)
+    return slot
 
 def utc_iso(dt): return dt.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")
 
@@ -840,7 +796,7 @@ def seleccionar_fondo(estado):
 
 def limpiar_temporales():
     for f in os.listdir("."):
-        if f.startswith("temp_") or f in ("video_final.mp4", "short_1.mp4", "short_2.mp4", "miniatura.jpg", "subtitulos.srt"):
+        if f.startswith("temp_") or f in ("video_final.mp4", "short_final.mp4", "miniatura.jpg", "subtitulos.srt"):
             try: os.remove(f)
             except OSError: pass
 
@@ -857,10 +813,10 @@ def main():
     if os.getenv("FORCE_PUBLISH") == "true": print("⚡ FORCE_PUBLISH activo")
     elif not deberia_publicar(estado): sys.exit(0)
 
-    VOZ_CANAL = seleccionar_voz_semana(estado); estilo_semana = random.choice(IDENTIDAD_VISUAL["estilos_rotacion"])
+    VOZ_CANAL = seleccionar_voz_semana(estado); estilo_semana = random.choice(["miedo_rojo", "advertencia_amarillo", "misterio_blanco", "shock_cyan", "secreto_naranja"])
     
     print("=" * 70)
-    print("🧬 CHISPAS INQUIETAS - BOT v1.9 ANTI-LOOP")
+    print("🧬 CHISPAS INQUIETAS - BOT v10.0 ANTI-LOOP")
     print(f"📅 {datetime.now(TZ):%Y-%m-%d %H:%M} | 🎤 {VOZ_CANAL['voz']} ({VOZ_CANAL['rate']}, {VOZ_CANAL['tono']}) | 🎬 videos: {USAR_IMAGENES_IA}")
     print("=" * 70)
 
@@ -930,36 +886,21 @@ def main():
     hashtags = construir_hashtags(tema, plan); descripcion = construir_descripcion(plan, tema, caps_ts, sugerencias, hashtags); tags = construir_tags(plan, tema, sugerencias); srt = generar_srt(segs, "subtitulos.srt")
     print(f"🏷️  Tags ({len(tags)}): {', '.join(tags[:6])}...")
 
-    # ================= POLICÍA DE LAYOUTS =================
-    # Forzamos a que la miniatura cambie de layout comparado con las ultimas 3 subidas
-    layouts_recientes = estado.get("layouts_usados", [])[-3:]
-    posibles_layouts = [1, 2, 3, 4]
-    for l in layouts_recientes:
-        if l in posibles_layouts and len(posibles_layouts) > 1: posibles_layouts.remove(l)
-    layout_elegido = random.choice(posibles_layouts)
-    
-    print(f"🖼️  Generando miniatura forzada a Layout {layout_elegido}...")
+    print("🖼️  Generando miniatura...")
     portada = elegir_texto_portada(plan.get("palabras_portada"), titulo)
-    
-    # 70% de las veces usamos escena (sin cara) para no ser repetitivos
-    if random.random() < 0.7:
-        img_mini = buscar_cuerpo_terror_pexels(tema["tema"]) or buscar_rostro_terror_pexels(tema["tema"] + " scared")
-    else:
-        img_mini = buscar_rostro_terror_pexels(tema["tema"] + " scared") or buscar_cuerpo_terror_pexels(tema["tema"])
-        
+    img_mini = buscar_cuerpo_terror_pexels(tema["tema"]) if random.random() < 0.7 else buscar_rostro_terror_pexels(tema["tema"])
+    if not img_mini: img_mini = buscar_rostro_terror_pexels(tema["tema"])
     font_idx = random.randint(0, 2)
-    miniatura_ok = crear_miniatura_ciencia(img_mini, portada, "miniatura.jpg", font_idx, forzar_layout=layout_elegido)
+    miniatura_ok = crear_miniatura_ciencia(img_mini, portada, "miniatura.jpg", font_idx)
     miniatura = "miniatura.jpg" if miniatura_ok else None
-    if miniatura_ok:
-        estado["layouts_usados"] = (estado.get("layouts_usados", []) + [layout_elegido])[-10:]
 
     escenas = construir_escenas(segs); audio, _ = mezclar_audio(segs, total, fondo)
     print("🎬 Renderizando video largo..."); renderizar(escenas, total, audio, (W, H), "video_final.mp4", sufijo="_largo")
 
-    slot_largo, slot_short1, slot_short2 = proximo_slot_batch() if PROGRAMAR_PICO else (None, None, None)
-    if slot_largo: print(f"🕖 Programado: {slot_largo:%Y-%m-%d %H:%M} CDMX")
+    slot = proximo_slot() if PROGRAMAR_PICO else None
+    if slot: print(f"🕖 Programado: {slot:%Y-%m-%d %H:%M} CDMX")
 
-    vid = subir_video(youtube, "video_final.mp4", titulo, descripcion, tags, utc_iso(slot_largo) if slot_largo else None)
+    vid = subir_video(youtube, "video_final.mp4", titulo, descripcion, tags, utc_iso(slot) if slot else None)
     comentario = str(plan.get("pregunta_comentario") or "¿Qué opinas? Te leo 👇")
     extras_post_subida(youtube, vid, miniatura, srt, comentario)
 
@@ -976,14 +917,12 @@ def main():
                         t_short = sd["titulo"][:88] + " #Shorts"
                         d_short = f"{sd['titulo']}\n\n📺 Video completo 👉 https://youtu.be/{vid}\n\n🔔 Suscríbete: {CANAL_LINK}?sub_confirmation=1\n\n#Shorts {sd.get('hashtags', '')}" + (DISCLOSURE_TEXT if ACTIVAR_DISCLOSURE_IA else "")
                         tags_short = _sanitizar_tags([t.strip().lstrip("#") for t in sd.get("hashtags", "").split() if t.startswith("#")] + ["shorts"])
-                        slot_s = slot_short1 if idx == 1 else slot_short2
-                        vid_short = subir_video(youtube, f"short_{idx}.mp4", t_short, d_short, tags_short, utc_iso(slot_s) if slot_s else None)
-                        if vid_short: print(f"✅ Short {idx}: https://youtu.be/{vid_short}")
+                        vid_short = subir_video(youtube, f"short_{idx}.mp4", t_short, d_short, tags_short, None)
                 except Exception as e: print(f"⚠️ Error short {idx}: {e}")
 
     ahora = datetime.now(TZ).isoformat(); guardar_titulo(titulo); guardar_tema(tema["tema"])
     estado["videos"].append({"id": vid, "titulo": titulo, "tema": tema["tema"], "formato": formato["nombre"], "perfil": perfil, "duracion_min": round(total / 60, 1), "fecha": ahora})
-    estado["videos"] = estado["videos"][-60:]; estado["temas_recientes"] = (estado["temas_recientes"] + [tema["tema"]])[-15:]; estado["ultima_publicacion"] = ahora
+    estado["videos"] = estado["videos"][-60:]; estado["temas_recientes"] = (estado["temas_recientes"] + [tema["tema"]])[-20:]; estado["ultima_publicacion"] = ahora
     
     guardar_json(ESTADO_FILE, estado); limpiar_temporales(); print("🎉 Proceso completo.")
 
