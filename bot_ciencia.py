@@ -20,13 +20,17 @@ DEEPSEEK_MODEL = os.getenv("DEEPSEEK_MODEL", "deepseek-chat")
 DEEPSEEK_URL = "https://api.deepseek.com/v1/chat/completions"
 PEXELS_API_KEY = os.getenv("PEXELS_API_KEY")
 YOUTUBE_USER_TOKEN = json.loads(os.getenv("YOUTUBE_USER_TOKEN") or "{}")
+CLOUDFLARE_ACCOUNT_ID = os.getenv("CLOUDFLARE_ACCOUNT_ID")
+CLOUDFLARE_API_TOKEN  = os.getenv("CLOUDFLARE_API_TOKEN")
+CLOUDFLARE_MODEL      = os.getenv("CLOUDFLARE_MODEL", "@cf/black-forest-labs/flux-1-schnell")
+
 PLAYLIST_ID = os.getenv("YOUTUBE_PLAYLIST_ID", "")
-CANAL_LINK = "https://www.youtube.com/@cienciaweirdoficial" # (Puedes cambiar el link al de Chispas si lo tienes)
+CANAL_LINK = "https://www.youtube.com/@cienciaweirdoficial"
 FACEBOOK_LINK = os.getenv("FACEBOOK_LINK", "")
 ESTADO_FILE = "estado_musica.json"
 TITULOS_FILE = "titulos_publicados.json"
 TEMAS_FILE = "temas_shorts.json"
-CATEGORY_ID = "28" # Ciencia y tecnología, pero puede ser 27 (Educación) o 22 (People & Blogs)
+CATEGORY_ID = "28"
 DURACION_MINIMA_SEGUNDOS = 480
 DURACION_MAXIMA_SEGUNDOS = 720
 NUM_PUNTOS = 5
@@ -47,6 +51,22 @@ VARIACION_MINUTOS_SHORT_2 = int(os.getenv("VARIACION_MINUTOS_SHORT_2", "60"))
 INTERVALO_MIN_HORAS = float(os.getenv("INTERVALO_MIN_HORAS", "48"))
 ACTIVAR_DISCLOSURE_IA = True
 
+DISCLOSURE_TEXT = """
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📢 CONTENIDO CON ASISTENCIA DE IA
+
+• Guion: investigado y recreado con asistencia de IA
+• Narración: voz sintética neural
+• Imágenes: generadas con IA y recursos libres de regalías
+• Edición: automatizada con supervisión humana
+
+🎯 PROPÓSITO: Divulgar psicología y neurociencia práctica para adultos.
+⚠️ Contenido informativo con fines educativos. No sustituye asesoría profesional.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+"""
+
 VOCES_ROTACION = [
     {"voz": "es-MX-DaliaNeural", "estilo": "narrativo_femenino"}, 
     {"voz": "es-ES-ElviraNeural", "estilo": "femenino_es"},
@@ -59,7 +79,7 @@ RATE_ETAPA = {"gancho": "+6%", "contexto": "+4%", "desarrollo": "+3%", "conclusi
 PAUSA_ETAPA = {"gancho": 0.4, "contexto": 0.5, "desarrollo": 0.45, "conclusion": 0.7}
 FONDOS_DISPONIBLES = ["Binary Pulse.mp3", "Forward Momentum.mp3", "Peak Momentum.mp3", "The Ascent.mp3"]
 
-# ================= TEMAS (20 PILARES DE PSICOLOGÍA) =================
+# ================= TEMAS (23 PILARES) =================
 TEMAS = [
     {"tema": "perdida_memoria", "seed": "por que olvido las cosas", "angulo": "Por qué tu cerebro decide olvidar cosas cotidianas (nombres, llaves) y cómo funciona realmente la memoria a los 45+.", "keywords": ["memoria", "olvidos", "cerebro", "edad", "recordar"], "contextos": ["cerebro abstracto", "persona mayor pensando", "llaves perdidas"], "hashtags": ["#Memoria", "#Neurociencia", "#Salud"]},
     {"tema": "insomnio_3am", "seed": "por que me despierto a las 3 am", "angulo": "La razón científica por la que te despiertas a la misma hora todas las noches y cómo engañar a tu reloj biológico.", "keywords": ["insomnio", "despertar", "3 am", "dormir", "sueño"], "contextos": ["reloj despertador", "cama oscura", "persona desvelada"], "hashtags": ["#Insomnio", "#Sueño", "#Descanso"]},
@@ -81,6 +101,10 @@ TEMAS = [
     {"tema": "sueno_reparador", "seed": "como dormir profundo", "angulo": "Qué hace tu cerebro mientras duermes para limpiar las toxinas que causan el Alzheimer (y cómo lograrlo).", "keywords": ["dormir", "sueño profundo", "cerebro", "toxinas", "alzheimer"], "contextos": ["cama", "cerebro", "galaxia"], "hashtags": ["#Dormir", "#Sueño", "#Alzheimer"]},
     {"tema": "empatia_espejo", "seed": "por que contagio las emociones", "angulo": "Las neuronas espejo: por qué te contagias de la tristeza o alegría de los demás sin querer.", "keywords": ["empatia", "neuronas espejo", "emociones", "cerebro", "contagio"], "contextos": ["cerebro", "personas conversando", "espejo"], "hashtags": ["#Empatia", "#NeuronasEspejo", "#Psicologia"]},
     {"tema": "luz_azul_ojos", "seed": "la luz del celular daña mis ojos", "angulo": "Cómo la luz azul de las pantallas altera tu melatonina y envejece tu retina (sin ser alarmista).", "keywords": ["luz azul", "celular", "melatonina", "sueño", "retina"], "contextos": ["celular en la oscuridad", "ojo abstracto", "cerebro"], "hashtags": ["#LuzAzul", "#Sueño", "#Tecnologia"]},
+    # ===== NUEVOS (por investigación de nicho 17-dic) =====
+    {"tema": "longevidad_cerebro", "seed": "como rejuvenecer el cerebro", "angulo": "Lo que realmente rejuvenece tu cerebro con la edad: BDNF, ejercicio y las 3 cosas que SÍ mueven la aguja (no es la compañía).", "keywords": ["longevidad", "rejuvenecer", "cerebro", "bdnf", "ejercicio"], "contextos": ["cerebro abstracto", "persona mayor activa", "neurona macro"], "hashtags": ["#Longevidad", "#Cerebro", "#BDNF"]},
+    {"tema": "siesta_60", "seed": "la siesta despues de los 60", "angulo": "Qué le hace a tu cuerpo la siesta después de los 60 (no es lo que crees) y cómo cambia tu ciclo de sueño con la edad.", "keywords": ["siesta", "60 años", "sueño", "descanso", "mayores"], "contextos": ["persona mayor descansando", "sillón", "reloj de pared"], "hashtags": ["#Siesta", "#Mayores", "#Sueño"]},
+    {"tema": "grupo_sanguineo", "seed": "lo que mi grupo sanguineo dice de mi salud", "angulo": "Lo que tu grupo sanguíneo revela sobre tu salud y por qué los médicos no te lo dicen (con evidencia, no mitos).", "keywords": ["grupo sanguineo", "salud", "sangre", "tipo", "riesgo"], "contextos": ["gota de sangre macro", "análisis clínico", "laboratorio"], "hashtags": ["#GrupoSanguineo", "#Salud", "#Sangre"]},
 ]
 
 FORMATOS_NARRACION = [
@@ -167,9 +191,8 @@ def titulo_empieza_igual(titulo):
     for t in data["titulos"][-15:]:
         if t.lower().split()[:3] == primeras3: return True
     tl = titulo.lower()
-    # BLOQUEO EXTREMO DE PALABRAS REPETITIVAS
+    # BLOQUEO: solo temas genéricos muy repetidos. Los patrones "5 cosas", "lo que tu", "por qué no" SÍ se permiten (ganadores en nicho).
     if "paradoja" in tl or "tierra" in tl or "universo" in tl: return True
-    if tl.startswith("5 cosas") or tl.startswith("lo que tu") or tl.startswith("por qué nunca"): return True
     return False
 
 def guardar_titulo(titulo):
@@ -216,16 +239,13 @@ def actualizar_rendimiento(youtube, estado):
 def elegir_tema(estado, youtube):
     recientes = estado["temas_recientes"][-15:] 
     pool = [t for t in TEMAS if t["tema"] not in recientes] or TEMAS[:]
-    
-    # Evitar repetir temas bloqueados
     pool = [t for t in pool if t["tema"] not in ["tierra_se_detiene", "estornudo_peligro", "adn_neandertal"]]
     if not pool: pool = TEMAS[:]
-
     elegido = random.choice(pool)
     return elegido
 
 # ================= TÍTULOS Y PLAN =================
-GANCHOS = ["nunca", "nadie", "jamás", "solo", "prohibido", "secreto", "escuché", "vi ", "descubrí", "encontré", "sobreviví", "trabajé", "entré", "confieso", "recuerdo", "desapareció", "apareció", "cambió", "por qué", "cómo", "noche", "oscuridad", "cerebro", "cuerpo", "memoria"]
+GANCHOS = ["nunca", "nadie", "jamás", "solo", "prohibido", "secreto", "escuché", "vi ", "descubrí", "encontré", "sobreviví", "trabajé", "entré", "confieso", "recuerdo", "desapareció", "apareció", "cambió", "por qué", "cómo", "noche", "oscuridad", "cerebro", "cuerpo", "memoria", "crees", "erróneas", "roto"]
 PROHIBIDAS = ["testimonio real", "caso real", "100% real", "verídico", "evidencia", "pruebas", "autoridades", "filtrado"]
 GENERICAS = ["misterio", "leyenda", "relato", "caso", "historia de terror", "paradoja", "tierra", "universo"]
 SIGLAS_INTOCABLES = {"ADN", "ARN", "NASA", "ONU", "IA", "EEUU", "COVID", "VIH", "SIDA", "OVNI", "PIB", "UE", "OMS", "POV", "TDAH", "OCD", "IQ", "CI", "FGR", "CIA", "FBI", "DEA", "DNI", "GPS", "CCTV", "USB", "LED", "RIP"}
@@ -251,6 +271,12 @@ def puntuar_titulo(t):
     elif re.search(r"\d", t): s += 3
     if any(p in tl for p in PROHIBIDAS): s -= 8
     if any(tl.startswith(g) for g in GENERICAS): s -= 6
+    # BONUS por patrones ganadores de la investigación
+    if re.search(r"^\d+\s+(cosas|razones|trucos)", tl): s += 8
+    if "no es lo que crees" in tl or "no sabías" in tl or "no te dijeron" in tl: s += 6
+    if "tu cerebro no está roto" in tl or "tu cerebro no esta roto" in tl: s += 6
+    if tl.startswith("por qué no podemos") or tl.startswith("por que no podemos"): s += 6
+    if "lo que nadie" in tl: s += 5
     return s
 
 def elegir_titulo(candidatos):
@@ -278,11 +304,17 @@ def elegir_texto_portada(opciones, titulo):
         if mejor is None or sc > mejor[0]: mejor = (sc, o)
     return mejor[1] if mejor else random.choice(fallbacks)
 
-ESQUEMA_PLAN = "{\n \"titulos\": [\"8 títulos de 45-68 caracteres. PROHIBIDO USAR AÑOS, 'PARADOJA', 'TIERRA' O 'UNIVERSO'. Usa fórmulas como 'Por qué olvidas...', 'Qué le pasa a tu cerebro cuando...', 'El error que cometes al...'.\"],\n \"tema_central\": \"...\", \"dato_weird\": \"...\", \"gancho\": \"1-2 frases\",\n \"resumen\": \"sinopsis\", \"palabras_clave\": [\"5 keywords SEO\"], \"palabras_portada\": [\"3 opciones MAYÚSCULAS\"],\n \"miniatura_escena\": \"4-6 palabras inglés\", \"descripcion_gancho\": \"2 líneas\", \"titulo_short\": \"máx 55 caracteres\",\n \"pregunta_comentario\": \"pregunta\", \"tags\": [\"15 tags\"], \"puntos\": [{\"titulo\": \"2-4 palabras\", \"resumen\": \"qué pasa\"}]\n}"
+ESQUEMA_PLAN = """{
+ "titulos": ["8 títulos de 45-68 caracteres. PROHIBIDO USAR AÑOS, 'PARADOJA', 'TIERRA' O 'UNIVERSO'. Usa los patrones GANADORES de la investigación de nicho: (1) 'N cosas que crees saber sobre X que son erróneas', (2) 'Lo que X hace a tu cuerpo/cerebro (no es lo que crees)', (3) 'Por qué olvidas...', (4) 'Qué le pasa a tu cerebro cuando...', (5) 'Tu cerebro no está roto: cómo...', (6) 'Por qué no podemos X', (7) 'Lo que NADIE te dice sobre X', (8) 'El error que cometes al...'. Mezcla al menos 3 patrones distintos."],
+ "tema_central": "...", "dato_weird": "...", "gancho": "1-2 frases",
+ "resumen": "sinopsis", "palabras_clave": ["5 keywords SEO"], "palabras_portada": ["3 opciones MAYÚSCULAS"],
+ "miniatura_escena": "4-6 palabras inglés", "descripcion_gancho": "2 líneas", "titulo_short": "máx 55 caracteres",
+ "pregunta_comentario": "pregunta", "tags": ["15 tags"], "puntos": [{"titulo": "2-4 palabras", "resumen": "qué pasa"}]
+}"""
 
 def generar_plan(tema, contexto, sugerencias, titulos_previos, formato, perfil):
     prev = "\n".join(f"- {t}" for t in titulos_previos) or "Ninguno"; sug  = "\n".join(f"- {s}" for s in sugerencias) or "Ninguna"
-    prompt = f"Eres showrunner de PSICOLOGÍA Y NEUROCIENCIA para adultos. Guion de ~9 min, {NUM_PUNTOS} puntos.\nTEMA: {tema['tema']} | ÁNGULO: {tema['angulo']} | CONTEXTO: {contexto}\nFORMATO: {formato['nombre'].upper()} {formato['instruccion']}\nPERFIL: {perfil}\nBÚSQUEDAS: {sug}\nTÍTULOS YA PUBLICADOS: {prev}\nREGLA ESTRICTA: Genera 8 títulos. PROHIBIDO USAR LA PALABRA 'PARADOJA', 'TIERRA' O 'UNIVERSO'. Usa keywords de búsqueda real (memoria, ansiedad, sueño, cerebro).\nSOLO JSON: {ESQUEMA_PLAN}"
+    prompt = f"Eres showrunner de PSICOLOGÍA Y NEUROCIENCIA para adultos. Guion de ~9 min, {NUM_PUNTOS} puntos.\nTEMA: {tema['tema']} | ÁNGULO: {tema['angulo']} | CONTEXTO: {contexto}\nFORMATO: {formato['nombre'].upper()} {formato['instruccion']}\nPERFIL: {perfil}\nBÚSQUEDAS: {sug}\nTÍTULOS YA PUBLICADOS: {prev}\nREGLA ESTRICTA: Genera 8 títulos. PROHIBIDO 'PARADOJA', 'TIERRA', 'UNIVERSO'.\nUSA PATRONES GANADORES (basados en investigación de nicho): 'N cosas que crees saber sobre X que son erróneas', 'Lo que X hace a tu cuerpo (no es lo que crees)', 'Por qué olvidas...', 'Qué le pasa a tu cerebro cuando...', 'Tu cerebro no está roto:...', 'Por qué no podemos X', 'Lo que NADIE te dice sobre...'.\nSOLO JSON: {ESQUEMA_PLAN}"
     txt = llm(prompt, temperature=0.95, max_tokens=2800, json_mode=True); plan = parsear_json(txt)
     if not (isinstance(plan.get("titulos"), list) and len(plan["titulos"]) >= 3 and isinstance(plan.get("puntos"), list) and len(plan["puntos"]) >= NUM_PUNTOS and plan.get("gancho") and plan.get("palabras_portada") and plan.get("dato_weird")): raise ValueError("plan incompleto")
     return plan
@@ -696,8 +728,8 @@ def seleccionar_voz_semana(estado):
     return {"voz": v["voz"], "tono": f"{random.randint(-5, 2)}Hz", "rate": f"+{random.randint(5, 15)}%"}
 
 def generar_comentario_fijado(plan, tema):
-    pregunta = plan.get("pregunta_comentario") or random.choice([f"¿Ustedes qué harían si les pasara algo así en {random.choice(tema['contextos'])}?", "¿Creen que estas leyendas tienen algo de real?", "¿Cuál es la historia más extraña que les ha pasado?"])
-    return f"📖 Este relato fue adaptado con asistencia de IA para narrar una leyenda compartida por la comunidad.\n\n{pregunta} Los leo 👇\n\n— El equipo de Sombras 🌙"
+    pregunta = plan.get("pregunta_comentario") or random.choice([f"¿Cuál de estos datos te sorprendió más?", "¿Tú ya sabías esto?", "¿Cuál te dejó pensando?"])
+    return f"📖 Este video fue creado con asistencia de IA para divulgar neurociencia y psicología.\n\n{pregunta} Los leo 👇\n\n— El equipo de Chispas ✨"
 
 # ================= PUBLICACIÓN =================
 def deberia_publicar(estado):
@@ -712,7 +744,7 @@ def deberia_publicar(estado):
     return True
 
 def proximo_slot():
-    ahora = datetime.now(TZ); slot = ahora.replace(hour=HORA_PICO, minute=0, second=0, microsecond=0)
+    ahora = datetime.now(TZ); slot = ahora.replace(hour=HORA_LARGO, minute=0, second=0, microsecond=0)
     if slot - ahora < timedelta(minutes=10): slot += timedelta(days=1)
     return slot
 
@@ -752,6 +784,39 @@ def extras_post_subida(youtube, vid, miniatura, srt, comentario):
     if comentario:
         try: youtube.commentThreads().insert(part="snippet", body={"snippet": {"videoId": vid, "topLevelComment": {"snippet": {"textOriginal": comentario}}}}).execute(); print("✅ Comentario publicado")
         except Exception: pass
+
+# ================= SHORTS =================
+def generar_short_scripts(plan, tema):
+    """Genera 2 guiones para Shorts desde el plan principal."""
+    puntos_lista = "\n".join(
+        f"- {p.get('titulo','')}: {p.get('resumen','')}"
+        for p in plan.get("puntos", [])
+    )
+    prompt = f"""Basándote en este video largo de psicología, escribe 2 GUIONES para 2 Shorts DIFERENTES.
+
+VIDEO LARGO: {plan.get('titulo_short', '')[:80]}
+DATO: {plan.get('dato_weird', '')}
+SINOPSIS: {plan.get('resumen', '')[:250]}
+PUNTOS:
+{puntos_lista}
+
+SHORT 1 (Problema/Advertencia): Título máx 55 chars, guion 80-100 palabras, empieza con pattern interrupt.
+SHORT 2 (Solución/Paradoja): Título DIFERENTE, guion 80-100 palabras, revelación final.
+REGLAS: No CTA de suscríbete. Hashtags distintos. NUNCA uses "debes hacer X para curar Y".
+
+SOLO JSON: {{"short1": {{"titulo": "...", "guion": "...", "hashtags": "#tag1 #tag2"}}, "short2": {{"titulo": "...", "guion": "...", "hashtags": "#tag1 #tag2"}}}}"""
+    try:
+        txt = llm(prompt, temperature=0.95, max_tokens=1500, json_mode=True)
+        data = parsear_json(txt)
+        if not (data.get("short1") and data.get("short2")):
+            raise ValueError("faltan shorts")
+        for k in ("short1", "short2"):
+            if len(data[k]["guion"].split()) < 50:
+                raise ValueError(f"{k} corto")
+        return data
+    except Exception as e:
+        print(f"⚠️ Error shorts: {e}")
+        return None
 
 def crear_short_con_guion(guion_texto, titulo_short, hashtags_short, fondo, indice, salida):
     print(f"   📱 Short {indice} guion: {len(guion_texto.split())} palabras")
