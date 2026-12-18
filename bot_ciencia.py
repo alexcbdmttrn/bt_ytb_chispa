@@ -20,10 +20,6 @@ DEEPSEEK_MODEL = os.getenv("DEEPSEEK_MODEL", "deepseek-chat")
 DEEPSEEK_URL = "https://api.deepseek.com/v1/chat/completions"
 PEXELS_API_KEY = os.getenv("PEXELS_API_KEY")
 YOUTUBE_USER_TOKEN = json.loads(os.getenv("YOUTUBE_USER_TOKEN") or "{}")
-CLOUDFLARE_ACCOUNT_ID = os.getenv("CLOUDFLARE_ACCOUNT_ID")
-CLOUDFLARE_API_TOKEN  = os.getenv("CLOUDFLARE_API_TOKEN")
-CLOUDFLARE_MODEL      = os.getenv("CLOUDFLARE_MODEL", "@cf/black-forest-labs/flux-1-schnell")
-
 PLAYLIST_ID = os.getenv("YOUTUBE_PLAYLIST_ID", "")
 CANAL_LINK = "https://www.youtube.com/@cienciaweirdoficial"
 FACEBOOK_LINK = os.getenv("FACEBOOK_LINK", "")
@@ -40,17 +36,30 @@ SEG_ESCENA = 18.0
 W, H, FPS = 1920, 1080, 24
 VOL_FONDO = 0.10
 USAR_IMAGENES_IA = os.getenv("USAR_IMAGENES_IA", "true").lower() == "true"
+
+# --- Cloudflare (fix) ---
+CLOUDFLARE_ACCOUNT_ID = os.getenv("CLOUDFLARE_ACCOUNT_ID")
+CLOUDFLARE_API_TOKEN  = os.getenv("CLOUDFLARE_API_TOKEN")
+CLOUDFLARE_MODEL      = os.getenv("CLOUDFLARE_MODEL", "@cf/black-forest-labs/flux-1-schnell")
+
 GENERAR_SHORT = os.getenv("GENERAR_SHORT", "true").lower() == "true"
 PROGRAMAR_PICO = os.getenv("PROGRAMAR_PICO", "true").lower() == "true"
-HORA_LARGO = int(os.getenv("HORA_LARGO", "18"))
+
+# --- CICLO DE 2 DÍAS ---
+CICLO_DIAS = int(os.getenv("CICLO_DIAS", "2"))
+HORA_LARGO = int(os.getenv("HORA_LARGO", "14"))       # 2 PM → antes de las 3 PM
+HORA_SHORT_1 = int(os.getenv("HORA_SHORT_1", "20"))   # 8 PM → antes de las 9 PM (mismo día)
+HORA_SHORT_2 = int(os.getenv("HORA_SHORT_2", "11"))   # 11 AM → antes de las 12 PM (día siguiente)
+
+# Legacy (no se usan pero se mantienen para no romper envs viejas)
 VARIACION_MINUTOS_LARGO = int(os.getenv("VARIACION_MINUTOS_LARGO", "30"))
-HORA_SHORT_1 = int(os.getenv("HORA_SHORT_1", "11"))
 VARIACION_MINUTOS_SHORT_1 = int(os.getenv("VARIACION_MINUTOS_SHORT_1", "45"))
-HORA_SHORT_2 = int(os.getenv("HORA_SHORT_2", "21"))
 VARIACION_MINUTOS_SHORT_2 = int(os.getenv("VARIACION_MINUTOS_SHORT_2", "60"))
 INTERVALO_MIN_HORAS = float(os.getenv("INTERVALO_MIN_HORAS", "48"))
+
 ACTIVAR_DISCLOSURE_IA = True
 
+# --- DISCLOSURE_TEXT (fix) ---
 DISCLOSURE_TEXT = """
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -68,9 +77,9 @@ DISCLOSURE_TEXT = """
 """
 
 VOCES_ROTACION = [
-    {"voz": "es-MX-DaliaNeural", "estilo": "narrativo_femenino"}, 
+    {"voz": "es-MX-DaliaNeural", "estilo": "narrativo_femenino"},
     {"voz": "es-ES-ElviraNeural", "estilo": "femenino_es"},
-    {"voz": "es-MX-JorgeNeural", "estilo": "narrativo_masculino"}, 
+    {"voz": "es-MX-JorgeNeural", "estilo": "narrativo_masculino"},
     {"voz": "es-US-PalomaNeural", "estilo": "neutro_femenino"}
 ]
 VOZ_CANAL = {"voz": "es-MX-DaliaNeural", "tono": "-2Hz", "rate": "+5%"}
@@ -79,7 +88,7 @@ RATE_ETAPA = {"gancho": "+6%", "contexto": "+4%", "desarrollo": "+3%", "conclusi
 PAUSA_ETAPA = {"gancho": 0.4, "contexto": 0.5, "desarrollo": 0.45, "conclusion": 0.7}
 FONDOS_DISPONIBLES = ["Binary Pulse.mp3", "Forward Momentum.mp3", "Peak Momentum.mp3", "The Ascent.mp3"]
 
-# ================= TEMAS (23 PILARES) =================
+# ================= TEMAS (20 PILARES DE PSICOLOGÍA) =================
 TEMAS = [
     {"tema": "perdida_memoria", "seed": "por que olvido las cosas", "angulo": "Por qué tu cerebro decide olvidar cosas cotidianas (nombres, llaves) y cómo funciona realmente la memoria a los 45+.", "keywords": ["memoria", "olvidos", "cerebro", "edad", "recordar"], "contextos": ["cerebro abstracto", "persona mayor pensando", "llaves perdidas"], "hashtags": ["#Memoria", "#Neurociencia", "#Salud"]},
     {"tema": "insomnio_3am", "seed": "por que me despierto a las 3 am", "angulo": "La razón científica por la que te despiertas a la misma hora todas las noches y cómo engañar a tu reloj biológico.", "keywords": ["insomnio", "despertar", "3 am", "dormir", "sueño"], "contextos": ["reloj despertador", "cama oscura", "persona desvelada"], "hashtags": ["#Insomnio", "#Sueño", "#Descanso"]},
@@ -101,10 +110,6 @@ TEMAS = [
     {"tema": "sueno_reparador", "seed": "como dormir profundo", "angulo": "Qué hace tu cerebro mientras duermes para limpiar las toxinas que causan el Alzheimer (y cómo lograrlo).", "keywords": ["dormir", "sueño profundo", "cerebro", "toxinas", "alzheimer"], "contextos": ["cama", "cerebro", "galaxia"], "hashtags": ["#Dormir", "#Sueño", "#Alzheimer"]},
     {"tema": "empatia_espejo", "seed": "por que contagio las emociones", "angulo": "Las neuronas espejo: por qué te contagias de la tristeza o alegría de los demás sin querer.", "keywords": ["empatia", "neuronas espejo", "emociones", "cerebro", "contagio"], "contextos": ["cerebro", "personas conversando", "espejo"], "hashtags": ["#Empatia", "#NeuronasEspejo", "#Psicologia"]},
     {"tema": "luz_azul_ojos", "seed": "la luz del celular daña mis ojos", "angulo": "Cómo la luz azul de las pantallas altera tu melatonina y envejece tu retina (sin ser alarmista).", "keywords": ["luz azul", "celular", "melatonina", "sueño", "retina"], "contextos": ["celular en la oscuridad", "ojo abstracto", "cerebro"], "hashtags": ["#LuzAzul", "#Sueño", "#Tecnologia"]},
-    # ===== NUEVOS (por investigación de nicho 17-dic) =====
-    {"tema": "longevidad_cerebro", "seed": "como rejuvenecer el cerebro", "angulo": "Lo que realmente rejuvenece tu cerebro con la edad: BDNF, ejercicio y las 3 cosas que SÍ mueven la aguja (no es la compañía).", "keywords": ["longevidad", "rejuvenecer", "cerebro", "bdnf", "ejercicio"], "contextos": ["cerebro abstracto", "persona mayor activa", "neurona macro"], "hashtags": ["#Longevidad", "#Cerebro", "#BDNF"]},
-    {"tema": "siesta_60", "seed": "la siesta despues de los 60", "angulo": "Qué le hace a tu cuerpo la siesta después de los 60 (no es lo que crees) y cómo cambia tu ciclo de sueño con la edad.", "keywords": ["siesta", "60 años", "sueño", "descanso", "mayores"], "contextos": ["persona mayor descansando", "sillón", "reloj de pared"], "hashtags": ["#Siesta", "#Mayores", "#Sueño"]},
-    {"tema": "grupo_sanguineo", "seed": "lo que mi grupo sanguineo dice de mi salud", "angulo": "Lo que tu grupo sanguíneo revela sobre tu salud y por qué los médicos no te lo dicen (con evidencia, no mitos).", "keywords": ["grupo sanguineo", "salud", "sangre", "tipo", "riesgo"], "contextos": ["gota de sangre macro", "análisis clínico", "laboratorio"], "hashtags": ["#GrupoSanguineo", "#Salud", "#Sangre"]},
 ]
 
 FORMATOS_NARRACION = [
@@ -191,8 +196,8 @@ def titulo_empieza_igual(titulo):
     for t in data["titulos"][-15:]:
         if t.lower().split()[:3] == primeras3: return True
     tl = titulo.lower()
-    # BLOQUEO: solo temas genéricos muy repetidos. Los patrones "5 cosas", "lo que tu", "por qué no" SÍ se permiten (ganadores en nicho).
     if "paradoja" in tl or "tierra" in tl or "universo" in tl: return True
+    if tl.startswith("5 cosas") or tl.startswith("lo que tu") or tl.startswith("por qué nunca"): return True
     return False
 
 def guardar_titulo(titulo):
@@ -237,7 +242,7 @@ def actualizar_rendimiento(youtube, estado):
     except Exception: pass
 
 def elegir_tema(estado, youtube):
-    recientes = estado["temas_recientes"][-15:] 
+    recientes = estado["temas_recientes"][-15:]
     pool = [t for t in TEMAS if t["tema"] not in recientes] or TEMAS[:]
     pool = [t for t in pool if t["tema"] not in ["tierra_se_detiene", "estornudo_peligro", "adn_neandertal"]]
     if not pool: pool = TEMAS[:]
@@ -245,7 +250,7 @@ def elegir_tema(estado, youtube):
     return elegido
 
 # ================= TÍTULOS Y PLAN =================
-GANCHOS = ["nunca", "nadie", "jamás", "solo", "prohibido", "secreto", "escuché", "vi ", "descubrí", "encontré", "sobreviví", "trabajé", "entré", "confieso", "recuerdo", "desapareció", "apareció", "cambió", "por qué", "cómo", "noche", "oscuridad", "cerebro", "cuerpo", "memoria", "crees", "erróneas", "roto"]
+GANCHOS = ["nunca", "nadie", "jamás", "solo", "prohibido", "secreto", "escuché", "vi ", "descubrí", "encontré", "sobreviví", "trabajé", "entré", "confieso", "recuerdo", "desapareció", "apareció", "cambió", "por qué", "cómo", "noche", "oscuridad", "cerebro", "cuerpo", "memoria"]
 PROHIBIDAS = ["testimonio real", "caso real", "100% real", "verídico", "evidencia", "pruebas", "autoridades", "filtrado"]
 GENERICAS = ["misterio", "leyenda", "relato", "caso", "historia de terror", "paradoja", "tierra", "universo"]
 SIGLAS_INTOCABLES = {"ADN", "ARN", "NASA", "ONU", "IA", "EEUU", "COVID", "VIH", "SIDA", "OVNI", "PIB", "UE", "OMS", "POV", "TDAH", "OCD", "IQ", "CI", "FGR", "CIA", "FBI", "DEA", "DNI", "GPS", "CCTV", "USB", "LED", "RIP"}
@@ -271,12 +276,6 @@ def puntuar_titulo(t):
     elif re.search(r"\d", t): s += 3
     if any(p in tl for p in PROHIBIDAS): s -= 8
     if any(tl.startswith(g) for g in GENERICAS): s -= 6
-    # BONUS por patrones ganadores de la investigación
-    if re.search(r"^\d+\s+(cosas|razones|trucos)", tl): s += 8
-    if "no es lo que crees" in tl or "no sabías" in tl or "no te dijeron" in tl: s += 6
-    if "tu cerebro no está roto" in tl or "tu cerebro no esta roto" in tl: s += 6
-    if tl.startswith("por qué no podemos") or tl.startswith("por que no podemos"): s += 6
-    if "lo que nadie" in tl: s += 5
     return s
 
 def elegir_titulo(candidatos):
@@ -295,7 +294,7 @@ def elegir_texto_portada(opciones, titulo):
     for o in opciones or []:
         if not isinstance(o, str): continue
         o = re.sub(r"[^\w¿?¡! ]", "", o).strip().upper()
-        if re.search(r"\b(19|20)\d{2}\b", o): continue 
+        if re.search(r"\b(19|20)\d{2}\b", o): continue
         w = o.split()
         if not 1 <= len(w) <= 4: continue
         solape = len({x.lower() for x in w} & pt) / len(w)
@@ -304,17 +303,11 @@ def elegir_texto_portada(opciones, titulo):
         if mejor is None or sc > mejor[0]: mejor = (sc, o)
     return mejor[1] if mejor else random.choice(fallbacks)
 
-ESQUEMA_PLAN = """{
- "titulos": ["8 títulos de 45-68 caracteres. PROHIBIDO USAR AÑOS, 'PARADOJA', 'TIERRA' O 'UNIVERSO'. Usa los patrones GANADORES de la investigación de nicho: (1) 'N cosas que crees saber sobre X que son erróneas', (2) 'Lo que X hace a tu cuerpo/cerebro (no es lo que crees)', (3) 'Por qué olvidas...', (4) 'Qué le pasa a tu cerebro cuando...', (5) 'Tu cerebro no está roto: cómo...', (6) 'Por qué no podemos X', (7) 'Lo que NADIE te dice sobre X', (8) 'El error que cometes al...'. Mezcla al menos 3 patrones distintos."],
- "tema_central": "...", "dato_weird": "...", "gancho": "1-2 frases",
- "resumen": "sinopsis", "palabras_clave": ["5 keywords SEO"], "palabras_portada": ["3 opciones MAYÚSCULAS"],
- "miniatura_escena": "4-6 palabras inglés", "descripcion_gancho": "2 líneas", "titulo_short": "máx 55 caracteres",
- "pregunta_comentario": "pregunta", "tags": ["15 tags"], "puntos": [{"titulo": "2-4 palabras", "resumen": "qué pasa"}]
-}"""
+ESQUEMA_PLAN = "{\n \"titulos\": [\"8 títulos de 45-68 caracteres. PROHIBIDO USAR AÑOS, 'PARADOJA', 'TIERRA' O 'UNIVERSO'. Usa fórmulas como 'Por qué olvidas...', 'Qué le pasa a tu cerebro cuando...', 'El error que cometes al...'.\"],\n \"tema_central\": \"...\", \"dato_weird\": \"...\", \"gancho\": \"1-2 frases\",\n \"resumen\": \"sinopsis\", \"palabras_clave\": [\"5 keywords SEO\"], \"palabras_portada\": [\"3 opciones MAYÚSCULAS\"],\n \"miniatura_escena\": \"4-6 palabras inglés\", \"descripcion_gancho\": \"2 líneas\", \"titulo_short\": \"máx 55 caracteres\",\n \"pregunta_comentario\": \"pregunta\", \"tags\": [\"15 tags\"], \"puntos\": [{\"titulo\": \"2-4 palabras\", \"resumen\": \"qué pasa\"}]\n}"
 
 def generar_plan(tema, contexto, sugerencias, titulos_previos, formato, perfil):
     prev = "\n".join(f"- {t}" for t in titulos_previos) or "Ninguno"; sug  = "\n".join(f"- {s}" for s in sugerencias) or "Ninguna"
-    prompt = f"Eres showrunner de PSICOLOGÍA Y NEUROCIENCIA para adultos. Guion de ~9 min, {NUM_PUNTOS} puntos.\nTEMA: {tema['tema']} | ÁNGULO: {tema['angulo']} | CONTEXTO: {contexto}\nFORMATO: {formato['nombre'].upper()} {formato['instruccion']}\nPERFIL: {perfil}\nBÚSQUEDAS: {sug}\nTÍTULOS YA PUBLICADOS: {prev}\nREGLA ESTRICTA: Genera 8 títulos. PROHIBIDO 'PARADOJA', 'TIERRA', 'UNIVERSO'.\nUSA PATRONES GANADORES (basados en investigación de nicho): 'N cosas que crees saber sobre X que son erróneas', 'Lo que X hace a tu cuerpo (no es lo que crees)', 'Por qué olvidas...', 'Qué le pasa a tu cerebro cuando...', 'Tu cerebro no está roto:...', 'Por qué no podemos X', 'Lo que NADIE te dice sobre...'.\nSOLO JSON: {ESQUEMA_PLAN}"
+    prompt = f"Eres showrunner de PSICOLOGÍA Y NEUROCIENCIA para adultos. Guion de ~9 min, {NUM_PUNTOS} puntos.\nTEMA: {tema['tema']} | ÁNGULO: {tema['angulo']} | CONTEXTO: {contexto}\nFORMATO: {formato['nombre'].upper()} {formato['instruccion']}\nPERFIL: {perfil}\nBÚSQUEDAS: {sug}\nTÍTULOS YA PUBLICADOS: {prev}\nREGLA ESTRICTA: Genera 8 títulos. PROHIBIDO USAR LA PALABRA 'PARADOJA', 'TIERRA' O 'UNIVERSO'. Usa keywords de búsqueda real (memoria, ansiedad, sueño, cerebro).\nSOLO JSON: {ESQUEMA_PLAN}"
     txt = llm(prompt, temperature=0.95, max_tokens=2800, json_mode=True); plan = parsear_json(txt)
     if not (isinstance(plan.get("titulos"), list) and len(plan["titulos"]) >= 3 and isinstance(plan.get("puntos"), list) and len(plan["puntos"]) >= NUM_PUNTOS and plan.get("gancho") and plan.get("palabras_portada") and plan.get("dato_weird")): raise ValueError("plan incompleto")
     return plan
@@ -417,7 +410,7 @@ def reutilizar_imagen_flux(idx):
     original = POOL_FLUX[POOL_FLUX_INDEX % len(POOL_FLUX)]; POOL_FLUX_INDEX += 1
     if not os.path.exists(original): return None
     try:
-        ruta = f"temp_img_{idx}_reused.jpg"; 
+        ruta = f"temp_img_{idx}_reused.jpg"
         with open(original, "rb") as src, open(ruta, "wb") as dst: dst.write(src.read())
         return ruta
     except Exception: return None
@@ -561,7 +554,7 @@ def obtener_fuente(size, font_idx=0):
     if not os.path.exists(ruta):
         try:
             r = requests.get(urls[font_idx % len(urls)], timeout=20)
-            if r.status_code == 200: 
+            if r.status_code == 200:
                 with open(ruta, "wb") as f: f.write(r.content)
         except Exception: pass
     for p in [ruta, "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"]:
@@ -614,55 +607,55 @@ def crear_miniatura_ciencia(img_path, texto, salida, font_idx, forzar_layout=Non
         else:
             img = Image.new("RGB", (TW, TH), (8, 10, 20))
             for y in range(TH): ImageDraw.Draw(img).line([(0, y), (TW, y)], fill=(int(5 + 20 * y / TH), int(10 + 25 * y / TH), int(20 + 35 * y / TH)))
-        
+
         img = ImageEnhance.Contrast(img).enhance(1.35); img = ImageEnhance.Color(img).enhance(1.25); img = ImageEnhance.Sharpness(img).enhance(2.3); img = ImageEnhance.Brightness(img).enhance(1.15)
         grad = Image.new("L", (TW, TH), 0); gd = ImageDraw.Draw(grad)
-        
-        if layout == 1: 
+
+        if layout == 1:
             for x in range(TW): gd.line([(x, 0), (x, TH)], fill=int(200 * max(0, min(1, (x / TW - 0.40) / 0.60))))
-        elif layout == 2: 
+        elif layout == 2:
             for x in range(TW): gd.line([(x, 0), (x, TH)], fill=int(200 * max(0, min(1, ((TW-x) / TW - 0.40) / 0.60))))
-        elif layout == 3: 
+        elif layout == 3:
             for y in range(TH): gd.line([(0, y), (TW, y)], fill=int(200 * max(0, min(1, (y / TH - 0.35) / 0.65))))
-        else: 
+        else:
             for y in range(TH): gd.line([(0, y), (TW, y)], fill=int(200 * max(0, min(1, ((TH-y) / TH - 0.35) / 0.65))))
-            
+
         img = Image.composite(Image.new("RGB", (TW, TH), (0, 0, 0)), img, grad)
         arr = np.asarray(img, dtype=np.float32) * vignette((TW, TH), 1.0, 0.25); img = Image.fromarray(arr.astype(np.uint8)).convert("RGBA")
-        
+
         texto_upper = texto.upper(); palabras = texto_upper.split()[:4]; lineas = dividir_lineas(palabras)
         if layout == 1: x_inicio, max_w = int(TW * 0.55), TW - int(TW * 0.55) - 40
         elif layout == 2: x_inicio, max_w = 40, int(TW * 0.45) - 40
         else: x_inicio, max_w = 60, TW - 120
-        
+
         max_h = int(TH * 0.75); size_final = 60
         for size in range(140, 55, -6):
             font = obtener_fuente(size, font_idx); cajas = [font.getbbox(l) for l in lineas]; ancho_max = max(b[2] - b[0] for b in cajas); alto_total = sum(b[3] - b[1] for b in cajas) + 18 * (len(lineas) - 1)
             if ancho_max <= max_w and alto_total <= max_h: size_final = size; break
-        
+
         font = obtener_fuente(size_final, font_idx); cajas = [font.getbbox(l) for l in lineas]; alto_total = sum(b[3] - b[1] for b in cajas) + 18 * (len(lineas) - 1)
         if layout in [1, 2]: y = (TH - alto_total) // 2
         elif layout == 3: y = TH - alto_total - 60
         else: y = 60
-        
+
         pos_lineas = []
         for l, b in zip(lineas, cajas):
             ancho_l = b[2] - b[0]; x = x_inicio + (max_w - ancho_l) // 2; pos_lineas.append((l, x, y - b[1])); y += (b[3] - b[1]) + 18
-            
+
         overlay_bg = Image.new("RGBA", (TW, TH), (0,0,0,0)); bg_draw = ImageDraw.Draw(overlay_bg)
         for l, x, yy in pos_lineas:
             bbox = font.getbbox(l); bg_draw.rectangle([x - 15, yy - 10, x + (bbox[2]-bbox[0]) + 15, yy + (bbox[3]-bbox[1]) + 10], fill=(0,0,0,160))
         img = Image.alpha_composite(img, overlay_bg)
-        
+
         estilo = random.choice([{"color_texto": (255, 255, 255), "color_acento": (0, 255, 255), "stroke": (0, 0, 0), "elemento": "circulo"}, {"color_texto": (255, 220, 0), "color_acento": (255, 255, 255), "stroke": (0, 0, 0), "elemento": "triangulo"}])
-        
+
         glow = Image.new("RGBA", (TW, TH), (0, 0, 0, 0)); gdraw = ImageDraw.Draw(glow)
         for l, x, yy in pos_lineas: gdraw.text((x, yy), l, font=font, fill=estilo["color_acento"] + (255,), stroke_width=14, stroke_fill=estilo["color_acento"] + (255,))
         img = Image.alpha_composite(img, glow.filter(ImageFilter.GaussianBlur(24)))
-        
+
         draw = ImageDraw.Draw(img); borde = max(8, size_final // 14)
         for i, (l, x, yy) in enumerate(pos_lineas): draw.text((x, yy), l, font=font, fill=(estilo["color_acento"] if (i == len(pos_lineas) - 1) else estilo["color_texto"]) + (255,), stroke_width=borde, stroke_fill=estilo["stroke"] + (255,))
-        
+
         rgb = img.convert("RGB")
         for q in (92, 87, 82, 76, 70):
             rgb.save(salida, "JPEG", quality=q, optimize=True)
@@ -728,18 +721,22 @@ def seleccionar_voz_semana(estado):
     return {"voz": v["voz"], "tono": f"{random.randint(-5, 2)}Hz", "rate": f"+{random.randint(5, 15)}%"}
 
 def generar_comentario_fijado(plan, tema):
-    pregunta = plan.get("pregunta_comentario") or random.choice([f"¿Cuál de estos datos te sorprendió más?", "¿Tú ya sabías esto?", "¿Cuál te dejó pensando?"])
-    return f"📖 Este video fue creado con asistencia de IA para divulgar neurociencia y psicología.\n\n{pregunta} Los leo 👇\n\n— El equipo de Chispas ✨"
+    pregunta = plan.get("pregunta_comentario") or random.choice([f"¿Ustedes qué harían si les pasara algo así en {random.choice(tema['contextos'])}?", "¿Creen que estas leyendas tienen algo de real?", "¿Cuál es la historia más extraña que les ha pasado?"])
+    return f"📖 Este relato fue adaptado con asistencia de IA para narrar una leyenda compartida por la comunidad.\n\n{pregunta} Los leo 👇\n\n— El equipo de Sombras 🌙"
 
 # ================= PUBLICACIÓN =================
 def deberia_publicar(estado):
+    """CICLO DE 2 DÍAS por fecha (no por horas)."""
     ult = estado.get("ultima_publicacion")
     if not ult: return True
     try:
         dt = datetime.fromisoformat(ult)
         if dt.tzinfo is None: dt = dt.replace(tzinfo=TZ)
-        horas = (datetime.now(TZ) - dt).total_seconds() / 3600; min_horas = INTERVALO_MIN_HORAS * random.uniform(0.85, 1.15)
-        if horas < min_horas: print(f"⏸️ Han pasado {horas:.1f}h (mínimo {min_horas:.1f}h)."); return False
+        dias = (datetime.now(TZ).date() - dt.date()).days
+        if dias < CICLO_DIAS:
+            print(f"⏸️ Ciclo de {CICLO_DIAS} días. Última publicación hace {dias} día(s).")
+            return False
+        print(f"✅ Ciclo cumplido ({dias} días ≥ {CICLO_DIAS}). Publicando.")
     except ValueError: pass
     return True
 
@@ -834,7 +831,7 @@ def crear_short_con_guion(guion_texto, titulo_short, hashtags_short, fondo, indi
             ruta = generar_imagen_cloudflare(pv["flux"], img_id) or reutilizar_imagen_flux(img_id) or imagen_fallback_pexels(pv["pexels"], img_id) or imagen_fallback(img_id)
             medios.append(ruta)
         s["medios"] = medios
-    
+
     fallback_count = sum(1 for s in segs for m in s["medios"] if "gradient" in m); total_imgs = sum(len(s["medios"]) for s in segs)
     if total_imgs > 0 and (fallback_count / total_imgs) > 0.5: return None, 0
 
@@ -880,10 +877,11 @@ def main():
     elif not deberia_publicar(estado): sys.exit(0)
 
     VOZ_CANAL = seleccionar_voz_semana(estado); estilo_semana = random.choice(["miedo_rojo", "advertencia_amarillo", "misterio_blanco", "shock_cyan", "secreto_naranja"])
-    
+
     print("=" * 70)
     print("🧠 CHISPAS INQUIETAS - BOT v11.0 (PSICOLOGÍA PRÁCTICA)")
     print(f"📅 {datetime.now(TZ):%Y-%m-%d %H:%M} | 🎤 {VOZ_CANAL['voz']} ({VOZ_CANAL['rate']}, {VOZ_CANAL['tono']}) | 🎬 videos: {USAR_IMAGENES_IA}")
+    print(f"🔄 Ciclo: {CICLO_DIAS} días | Largo: {HORA_LARGO}:00 | Short1: {HORA_SHORT_1}:00 | Short2: {HORA_SHORT_2}:00")
     print("=" * 70)
 
     actualizar_rendimiento(youtube, estado)
@@ -964,14 +962,14 @@ def main():
     print("🎬 Renderizando video largo..."); renderizar(escenas, total, audio, (W, H), "video_final.mp4", sufijo="_largo")
 
     slot = proximo_slot() if PROGRAMAR_PICO else None
-    if slot: print(f"🕖 Programado: {slot:%Y-%m-%d %H:%M} CDMX")
+    if slot: print(f"🕖 Largo programado: {slot:%Y-%m-%d %H:%M} CDMX")
 
     vid = subir_video(youtube, "video_final.mp4", titulo, descripcion, tags, utc_iso(slot) if slot else None)
     comentario = str(plan.get("pregunta_comentario") or "¿Qué opinas? Te leo 👇")
     extras_post_subida(youtube, vid, miniatura, srt, comentario)
 
     if GENERAR_SHORT:
-        print("📱 Generando shorts...")
+        print("📱 Generando 2 shorts (1 hoy, 1 mañana)...")
         shorts_data = generar_short_scripts(plan, tema)
         if shorts_data:
             for idx, key in enumerate(("short1", "short2"), start=1):
@@ -981,15 +979,53 @@ def main():
                     resultado = crear_short_con_guion(sd["guion"], sd["titulo"], sd.get("hashtags", ""), fondo, idx, f"short_{idx}.mp4")
                     if resultado and resultado[0]:
                         t_short = sd["titulo"][:88] + " #Shorts"
-                        d_short = f"{sd['titulo']}\n\n📺 Video completo 👉 https://youtu.be/{vid}\n\n🔔 Suscríbete: {CANAL_LINK}?sub_confirmation=1\n\n#Shorts {sd.get('hashtags', '')}" + (DISCLOSURE_TEXT if ACTIVAR_DISCLOSURE_IA else "")
-                        tags_short = _sanitizar_tags([t.strip().lstrip("#") for t in sd.get("hashtags", "").split() if t.startswith("#")] + ["shorts"])
-                        vid_short = subir_video(youtube, f"short_{idx}.mp4", t_short, d_short, tags_short, None)
-                except Exception as e: print(f"⚠️ Error short {idx}: {e}")
+                        d_short = (f"{sd['titulo']}\n\n"
+                                   f"📺 Video completo 👉 https://youtu.be/{vid}\n\n"
+                                   f"🔔 Suscríbete: {CANAL_LINK}?sub_confirmation=1\n\n"
+                                   f"#Shorts {sd.get('hashtags', '')}"
+                                   + (DISCLOSURE_TEXT if ACTIVAR_DISCLOSURE_IA else ""))
+                        tags_short = _sanitizar_tags(
+                            [t.strip().lstrip("#") for t in sd.get("hashtags", "").split() if t.startswith("#")] + ["shorts"]
+                        )
+
+                        # === CICLO 2 DÍAS: programar cada short ===
+                        if idx == 1:
+                            # Short 1 → HOY a HORA_SHORT_1 (antes de 9 PM)
+                            fecha_short = datetime.now(TZ).replace(hour=HORA_SHORT_1, minute=0, second=0, microsecond=0)
+                            if fecha_short <= datetime.now(TZ):
+                                fecha_short += timedelta(days=1)
+                        else:
+                            # Short 2 → MAÑANA a HORA_SHORT_2 (antes de 12 PM)
+                            fecha_short = (datetime.now(TZ) + timedelta(days=1)).replace(
+                                hour=HORA_SHORT_2, minute=0, second=0, microsecond=0)
+
+                        print(f"   📅 Short {idx} programado: {fecha_short:%Y-%m-%d %H:%M} CDMX")
+                        vid_short = subir_video(youtube, f"short_{idx}.mp4", t_short, d_short, tags_short, utc_iso(fecha_short))
+
+                        # === COMENTARIO FIJADO con link al largo ===
+                        if vid_short:
+                            try:
+                                youtube.commentThreads().insert(
+                                    part="snippet",
+                                    body={"snippet": {
+                                        "videoId": vid_short,
+                                        "topLevelComment": {"snippet": {
+                                            "textOriginal":
+                                                f"📖 Video completo aquí 👉 https://youtu.be/{vid}\n\n"
+                                                f"🔔 Suscríbete: {CANAL_LINK}?sub_confirmation=1"
+                                        }}
+                                    }}
+                                ).execute()
+                                print(f"   ✅ Short {idx}: comentario con link al largo")
+                            except Exception as e:
+                                print(f"   ⚠️ Comentario short {idx}: {e}")
+                except Exception as e:
+                    print(f"⚠️ Error short {idx}: {e}")
 
     ahora = datetime.now(TZ).isoformat(); guardar_titulo(titulo); guardar_tema(tema["tema"])
     estado["videos"].append({"id": vid, "titulo": titulo, "tema": tema["tema"], "formato": formato["nombre"], "perfil": perfil, "duracion_min": round(total / 60, 1), "fecha": ahora})
     estado["videos"] = estado["videos"][-60:]; estado["temas_recientes"] = (estado["temas_recientes"] + [tema["tema"]])[-20:]; estado["ultima_publicacion"] = ahora
-    
+
     guardar_json(ESTADO_FILE, estado); limpiar_temporales(); print("🎉 Proceso completo.")
 
 if __name__ == "__main__":
