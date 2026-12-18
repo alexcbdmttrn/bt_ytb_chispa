@@ -1,6 +1,5 @@
 {
   "ultimos_fondos": [
-    "Binary Pulse.mp3",
     "Forward Momentum.mp3",
     "Peak Momentum.mp3",
     "The Ascent.mp3",
@@ -9,7 +8,8 @@
     "Peak Momentum.mp3",
     "The Ascent.mp3",
     "Binary Pulse.mp3",
-    "Forward Momentum.mp3"
+    "Forward Momentum.mp3",
+    "Peak Momentum.mp3"
   ],
   "videos": [
     {
@@ -85,7 +85,7 @@
       "titulo": "La paradoja del estornudo: aguantarlo no lo detiene",
       "tema": "estornudo_aguantado_consecuencias",
       "fecha": "2026-11-19T14:12:10.268726-06:00",
-      "vistas": 57
+      "vistas": 59
     },
     {
       "id": "RrvR-z0UQMc",
@@ -101,7 +101,7 @@
       "titulo": "¿Despiertas a las 3 AM? La advertencia neandertal",
       "tema": "adn_neandertal_rasgos",
       "fecha": "2026-11-20T13:52:24.852018-06:00",
-      "vistas": 1
+      "vistas": 2
     },
     {
       "id": "GIAOm_Ggzcs",
@@ -229,7 +229,16 @@
       "titulo": "La paradoja de tu identidad biológica",
       "tema": "parasitos_invisibles_cuerpo",
       "fecha": "2026-11-25T15:19:02.331604-06:00",
-      "vistas": 20
+      "vistas": 24
+    },
+    {
+      "id": "kQ6yK6cDQ4g",
+      "titulo": "Tu cerebro no está roto: así se limpia de toxinas",
+      "tema": "sueno_reparador",
+      "formato": "caso_de_estudio",
+      "perfil": "neurocientífica divulgadora",
+      "duracion_min": 13.7,
+      "fecha": "2026-12-17T21:15:50.457389-06:00"
     }
   ],
   "temas_recientes": [
@@ -243,9 +252,10 @@
     "tierra_deja_de_girar_cuerpo_humano",
     "tierra_deja_de_girar_cuerpo_humano",
     "tierra_deja_de_girar_efectos_cuerpo",
-    "parasitos_invisibles_cuerpo"
+    "parasitos_invisibles_cuerpo",
+    "sueno_reparador"
   ],
-  "ultima_publicacion": "2026-11-25T15:19:02.332310-06:00",
+  "ultima_publicacion": "2026-12-17T21:15:50.457389-06:00",
   "publicaciones_hoy": 0,
   "avatar_audiencia": {
     "edad": "18-35",
@@ -260,5 +270,6 @@
     "dolor": "curiosidad por escenarios apocalípticos y ganas de entender la física cotidiana de forma impactante",
     "nivel": "educativo",
     "por_que_ve_esto": "Le atrae imaginar un escenario extremo y comprobar qué le pasaría a su propio cuerpo con una explicación científica sencilla y sorprendente."
-  }
+  },
+  "shorts_recientes": []
 }
