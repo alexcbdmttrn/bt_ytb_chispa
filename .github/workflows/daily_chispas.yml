@@ -2,11 +2,12 @@ name: Publicar Video Diario - Chispas Inquietas
 
 on:
   schedule:
+    # 12:00 UTC = 06:00 AM CDMX. Da margen para generar y programar el video largo a las 14:00 CDMX.
     - cron: '0 12 * * *'
   workflow_dispatch:
     inputs:
       force_publish:
-        description: 'Ignorar la ventana de 20h y publicar ahora'
+        description: 'Ignorar el ciclo de 2 días y publicar ahora'
         required: false
         default: false
         type: boolean
@@ -95,16 +96,18 @@ jobs:
           FACEBOOK_LINK: ${{ secrets.FACEBOOK_LINK }}
           FORCE_PUBLISH: ${{ github.event_name == 'workflow_dispatch' && inputs.force_publish == true && 'true' || 'false' }}
 
-          HORA_LARGO: "18"
-          VARIACION_MINUTOS_LARGO: "30"
-          HORA_SHORT_1: "11"
-          VARIACION_MINUTOS_SHORT_1: "45"
-          HORA_SHORT_2: "21"
-          VARIACION_MINUTOS_SHORT_2: "60"
+          # === CICLO DE 2 DÍAS ===
+          CICLO_DIAS: "2"
 
+          # Horarios (CDMX)
+          HORA_LARGO: "14"         # 2 PM → antes de 3 PM
+          HORA_SHORT_1: "20"       # 8 PM → antes de 9 PM (mismo día)
+          HORA_SHORT_2: "11"       # 11 AM → antes de 12 PM (día siguiente)
+
+          # Banderas
           GENERAR_SHORT: "true"
           PROGRAMAR_PICO: "true"
-          INTERVALO_MIN_HORAS: "20"
+          INTERVALO_MIN_HORAS: "48"
           PYTHONUNBUFFERED: "1"
         run: python bot_ciencia.py
 
