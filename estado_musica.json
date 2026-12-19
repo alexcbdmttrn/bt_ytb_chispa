@@ -1,6 +1,5 @@
 {
   "ultimos_fondos": [
-    "Forward Momentum.mp3",
     "Peak Momentum.mp3",
     "The Ascent.mp3",
     "Binary Pulse.mp3",
@@ -9,7 +8,8 @@
     "The Ascent.mp3",
     "Binary Pulse.mp3",
     "Forward Momentum.mp3",
-    "Peak Momentum.mp3"
+    "Peak Momentum.mp3",
+    "The Ascent.mp3"
   ],
   "videos": [
     {
@@ -238,7 +238,17 @@
       "formato": "caso_de_estudio",
       "perfil": "neurocientífica divulgadora",
       "duracion_min": 13.7,
-      "fecha": "2026-12-17T21:15:50.457389-06:00"
+      "fecha": "2026-12-17T21:15:50.457389-06:00",
+      "vistas": 1
+    },
+    {
+      "id": "z7suoMzlxmc",
+      "titulo": "Si te sientes solo, tu cerebro activa la misma alarma que el dolor",
+      "tema": "soledad_dolor",
+      "formato": "explicacion_cientifica",
+      "perfil": "escritora de desarrollo personal",
+      "duracion_min": 12.0,
+      "fecha": "2026-12-19T10:45:46.796434-06:00"
     }
   ],
   "temas_recientes": [
@@ -253,9 +263,10 @@
     "tierra_deja_de_girar_cuerpo_humano",
     "tierra_deja_de_girar_efectos_cuerpo",
     "parasitos_invisibles_cuerpo",
-    "sueno_reparador"
+    "sueno_reparador",
+    "soledad_dolor"
   ],
-  "ultima_publicacion": "2026-12-17T21:15:50.457389-06:00",
+  "ultima_publicacion": "2026-12-19T10:45:46.796434-06:00",
   "publicaciones_hoy": 0,
   "avatar_audiencia": {
     "edad": "18-35",
