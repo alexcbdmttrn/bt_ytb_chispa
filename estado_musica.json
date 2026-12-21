@@ -1,6 +1,5 @@
 {
   "ultimos_fondos": [
-    "Peak Momentum.mp3",
     "The Ascent.mp3",
     "Binary Pulse.mp3",
     "Forward Momentum.mp3",
@@ -9,7 +8,8 @@
     "Binary Pulse.mp3",
     "Forward Momentum.mp3",
     "Peak Momentum.mp3",
-    "The Ascent.mp3"
+    "The Ascent.mp3",
+    "Binary Pulse.mp3"
   ],
   "videos": [
     {
@@ -85,7 +85,7 @@
       "titulo": "La paradoja del estornudo: aguantarlo no lo detiene",
       "tema": "estornudo_aguantado_consecuencias",
       "fecha": "2026-11-19T14:12:10.268726-06:00",
-      "vistas": 59
+      "vistas": 61
     },
     {
       "id": "RrvR-z0UQMc",
@@ -248,7 +248,17 @@
       "formato": "explicacion_cientifica",
       "perfil": "escritora de desarrollo personal",
       "duracion_min": 12.0,
-      "fecha": "2026-12-19T10:45:46.796434-06:00"
+      "fecha": "2026-12-19T10:45:46.796434-06:00",
+      "vistas": 0
+    },
+    {
+      "id": "Zl9wiPZxlTs",
+      "titulo": "¿Olvidas nombres y llaves? La memoria a los 45+ explicada",
+      "tema": "perdida_memoria",
+      "formato": "caso_de_estudio",
+      "perfil": "escritora de desarrollo personal",
+      "duracion_min": 11.3,
+      "fecha": "2026-12-21T15:00:03.354505-06:00"
     }
   ],
   "temas_recientes": [
@@ -264,9 +274,10 @@
     "tierra_deja_de_girar_efectos_cuerpo",
     "parasitos_invisibles_cuerpo",
     "sueno_reparador",
-    "soledad_dolor"
+    "soledad_dolor",
+    "perdida_memoria"
   ],
-  "ultima_publicacion": "2026-12-19T10:45:46.796434-06:00",
+  "ultima_publicacion": "2026-12-21T15:00:03.354505-06:00",
   "publicaciones_hoy": 0,
   "avatar_audiencia": {
     "edad": "18-35",
