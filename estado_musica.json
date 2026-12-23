@@ -1,6 +1,5 @@
 {
   "ultimos_fondos": [
-    "The Ascent.mp3",
     "Binary Pulse.mp3",
     "Forward Momentum.mp3",
     "Peak Momentum.mp3",
@@ -9,7 +8,8 @@
     "Forward Momentum.mp3",
     "Peak Momentum.mp3",
     "The Ascent.mp3",
-    "Binary Pulse.mp3"
+    "Binary Pulse.mp3",
+    "Forward Momentum.mp3"
   ],
   "videos": [
     {
@@ -258,7 +258,17 @@
       "formato": "caso_de_estudio",
       "perfil": "escritora de desarrollo personal",
       "duracion_min": 11.3,
-      "fecha": "2026-12-21T15:00:03.354505-06:00"
+      "fecha": "2026-12-21T15:00:03.354505-06:00",
+      "vistas": 0
+    },
+    {
+      "id": "sXrXcdWJJyY",
+      "titulo": "Procrastinación después de los 50: por qué tu cerebro se frena",
+      "tema": "procrastinacion_cerebro",
+      "formato": "lista_explicativa",
+      "perfil": "neurocientífica divulgadora",
+      "duracion_min": 18.9,
+      "fecha": "2026-12-23T13:20:26.639043-06:00"
     }
   ],
   "temas_recientes": [
@@ -275,9 +285,10 @@
     "parasitos_invisibles_cuerpo",
     "sueno_reparador",
     "soledad_dolor",
-    "perdida_memoria"
+    "perdida_memoria",
+    "procrastinacion_cerebro"
   ],
-  "ultima_publicacion": "2026-12-21T15:00:03.354505-06:00",
+  "ultima_publicacion": "2026-12-23T13:20:26.639043-06:00",
   "publicaciones_hoy": 0,
   "avatar_audiencia": {
     "edad": "18-35",
