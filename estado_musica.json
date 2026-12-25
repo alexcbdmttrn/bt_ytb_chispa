@@ -1,6 +1,5 @@
 {
   "ultimos_fondos": [
-    "Binary Pulse.mp3",
     "Forward Momentum.mp3",
     "Peak Momentum.mp3",
     "The Ascent.mp3",
@@ -9,7 +8,8 @@
     "Peak Momentum.mp3",
     "The Ascent.mp3",
     "Binary Pulse.mp3",
-    "Forward Momentum.mp3"
+    "Forward Momentum.mp3",
+    "Peak Momentum.mp3"
   ],
   "videos": [
     {
@@ -268,7 +268,17 @@
       "formato": "lista_explicativa",
       "perfil": "neurocientífica divulgadora",
       "duracion_min": 18.9,
-      "fecha": "2026-12-23T13:20:26.639043-06:00"
+      "fecha": "2026-12-23T13:20:26.639043-06:00",
+      "vistas": 0
+    },
+    {
+      "id": "uakTY0EVDsA",
+      "titulo": "Cerebro ansioso y azúcar: 3 pasos para cortar la recompensa química",
+      "tema": "azucar_cerebro",
+      "formato": "explicacion_cientifica",
+      "perfil": "neurocientífica divulgadora",
+      "duracion_min": 14.4,
+      "fecha": "2026-12-25T12:47:27.379623-06:00"
     }
   ],
   "temas_recientes": [
@@ -286,9 +296,10 @@
     "sueno_reparador",
     "soledad_dolor",
     "perdida_memoria",
-    "procrastinacion_cerebro"
+    "procrastinacion_cerebro",
+    "azucar_cerebro"
   ],
-  "ultima_publicacion": "2026-12-23T13:20:26.639043-06:00",
+  "ultima_publicacion": "2026-12-25T12:47:27.379623-06:00",
   "publicaciones_hoy": 0,
   "avatar_audiencia": {
     "edad": "18-35",
