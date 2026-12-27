@@ -1,6 +1,5 @@
 {
   "ultimos_fondos": [
-    "Forward Momentum.mp3",
     "Peak Momentum.mp3",
     "The Ascent.mp3",
     "Binary Pulse.mp3",
@@ -9,7 +8,8 @@
     "The Ascent.mp3",
     "Binary Pulse.mp3",
     "Forward Momentum.mp3",
-    "Peak Momentum.mp3"
+    "Peak Momentum.mp3",
+    "The Ascent.mp3"
   ],
   "videos": [
     {
@@ -278,7 +278,17 @@
       "formato": "explicacion_cientifica",
       "perfil": "neurocientífica divulgadora",
       "duracion_min": 14.4,
-      "fecha": "2026-12-25T12:47:27.379623-06:00"
+      "fecha": "2026-12-25T12:47:27.379623-06:00",
+      "vistas": 0
+    },
+    {
+      "id": "4FbgARKFrmM",
+      "titulo": "Olor y memoria: 5 datos que explican esos viajes al pasado",
+      "tema": "memoria_olor",
+      "formato": "lista_explicativa",
+      "perfil": "escritora de desarrollo personal",
+      "duracion_min": 13.3,
+      "fecha": "2026-12-27T12:04:04.452323-06:00"
     }
   ],
   "temas_recientes": [
@@ -297,9 +307,10 @@
     "soledad_dolor",
     "perdida_memoria",
     "procrastinacion_cerebro",
-    "azucar_cerebro"
+    "azucar_cerebro",
+    "memoria_olor"
   ],
-  "ultima_publicacion": "2026-12-25T12:47:27.379623-06:00",
+  "ultima_publicacion": "2026-12-27T12:04:04.452323-06:00",
   "publicaciones_hoy": 0,
   "avatar_audiencia": {
     "edad": "18-35",
