@@ -1,6 +1,5 @@
 {
   "ultimos_fondos": [
-    "Peak Momentum.mp3",
     "The Ascent.mp3",
     "Binary Pulse.mp3",
     "Forward Momentum.mp3",
@@ -9,7 +8,8 @@
     "Binary Pulse.mp3",
     "Forward Momentum.mp3",
     "Peak Momentum.mp3",
-    "The Ascent.mp3"
+    "The Ascent.mp3",
+    "Binary Pulse.mp3"
   ],
   "videos": [
     {
@@ -288,7 +288,17 @@
       "formato": "lista_explicativa",
       "perfil": "escritora de desarrollo personal",
       "duracion_min": 13.3,
-      "fecha": "2026-12-27T12:04:04.452323-06:00"
+      "fecha": "2026-12-27T12:04:04.452323-06:00",
+      "vistas": 0
+    },
+    {
+      "id": "oY0qYNvHmbM",
+      "titulo": "¿Por qué te despiertas a las 3 a.m.? La ciencia del cerebro",
+      "tema": "insomnio_3am",
+      "formato": "lista_explicativa",
+      "perfil": "coach de hábitos y bienestar",
+      "duracion_min": 15.6,
+      "fecha": "2026-12-29T13:58:44.800424-06:00"
     }
   ],
   "temas_recientes": [
@@ -308,9 +318,10 @@
     "perdida_memoria",
     "procrastinacion_cerebro",
     "azucar_cerebro",
-    "memoria_olor"
+    "memoria_olor",
+    "insomnio_3am"
   ],
-  "ultima_publicacion": "2026-12-27T12:04:04.452323-06:00",
+  "ultima_publicacion": "2026-12-29T13:58:44.800424-06:00",
   "publicaciones_hoy": 0,
   "avatar_audiencia": {
     "edad": "18-35",
