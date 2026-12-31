@@ -1,6 +1,5 @@
 {
   "ultimos_fondos": [
-    "The Ascent.mp3",
     "Binary Pulse.mp3",
     "Forward Momentum.mp3",
     "Peak Momentum.mp3",
@@ -9,7 +8,8 @@
     "Forward Momentum.mp3",
     "Peak Momentum.mp3",
     "The Ascent.mp3",
-    "Binary Pulse.mp3"
+    "Binary Pulse.mp3",
+    "Forward Momentum.mp3"
   ],
   "videos": [
     {
@@ -298,7 +298,17 @@
       "formato": "lista_explicativa",
       "perfil": "coach de hábitos y bienestar",
       "duracion_min": 15.6,
-      "fecha": "2026-12-29T13:58:44.800424-06:00"
+      "fecha": "2026-12-29T13:58:44.800424-06:00",
+      "vistas": 0
+    },
+    {
+      "id": "TypDaKiusjA",
+      "titulo": "Café y ansiedad: cómo la cafeína bloquea tu adenosina a los 40+",
+      "tema": "cafeina_ansiedad",
+      "formato": "experimento_mental",
+      "perfil": "escritora de desarrollo personal",
+      "duracion_min": 9.9,
+      "fecha": "2026-12-31T13:39:36.709417-06:00"
     }
   ],
   "temas_recientes": [
@@ -319,9 +329,10 @@
     "procrastinacion_cerebro",
     "azucar_cerebro",
     "memoria_olor",
-    "insomnio_3am"
+    "insomnio_3am",
+    "cafeina_ansiedad"
   ],
-  "ultima_publicacion": "2026-12-29T13:58:44.800424-06:00",
+  "ultima_publicacion": "2026-12-31T13:39:36.709417-06:00",
   "publicaciones_hoy": 0,
   "avatar_audiencia": {
     "edad": "18-35",
