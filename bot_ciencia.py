@@ -31,8 +31,8 @@ TEMAS_FILE = "temas_shorts.json"
 CHECKLIST_FILE = "checklist_manual.md"
 CATEGORY_ID = "27"
 DURACION_MINIMA_SEGUNDOS = 480
-DURACION_MAXIMA_SEGUNDOS = 720
-NUM_PUNTOS = 5
+DURACION_MAXIMA_SEGUNDOS = 600
+NUM_PUNTOS = 4
 MAX_INTENTOS_EXPANSION = 1
 SEG_MAX_PALABRAS = 45
 SEG_ESCENA = 18.0
@@ -328,7 +328,7 @@ def puntuar_titulo(t):
     elif 45 <= n < 50 or 68 < n <= 75: s += 4
     elif n > 90 or n < 30: s -= 6
     else: s -= 1
-    for kw in ["dormir bien", "memoria", "despertar cansada", "después de los 50", "soledad", "ansiedad", "cerebro", "salud mental"]:
+    for kw in ["salud cerebral", "después de los 50", "dormir bien", "memoria", "despertar cansada", "soledad", "ansiedad", "cerebro", "salud mental"]:
         if kw in tl: s += 4; break
     if re.search(r"\b(19|20)\d{2}\b", t): s -= 15
     elif re.search(r"\d", t): s += 2
@@ -363,7 +363,7 @@ def elegir_texto_portada(opciones, titulo):
     return mejor[1] if mejor else random.choice(fallbacks)
 
 ESQUEMA_PLAN = """{
- "titulos": ["5 títulos DE 50-68 CHARS con keyword buscable OBLIGATORIA: dormir bien, memoria, soledad, salud mental, cerebro, despertar cansada, después de los 50, ansiedad, estrés. PROHIBIDO paradoja, tierra, universo, cosmos, física. Cada título con estructura DIFERENTE."],
+ "titulos": ["5 títulos DE 50-68 CHARS con keyword buscable OBLIGATORIA: salud cerebral, después de los 50, dormir bien, memoria, soledad, salud mental, cerebro, despertar cansada, ansiedad, estrés. PROHIBIDO paradoja, tierra, universo, cosmos, física. Cada título con estructura DIFERENTE."],
  "tema_central": "...",
  "dato_weird": "dato curioso verificable (SIN inventar %)",
  "gancho": "1-2 frases con situación concreta de mujer 45+",
@@ -469,7 +469,7 @@ ESTE PUNTO: {punto.get('titulo', '')}
 FINAL ANTERIOR: {previo}
 
 ═══ REGLAS ═══
-- 320-400 palabras. Español neutro.
+- 260-320 palabras. Español neutro. Directo, sin relleno.
 - METÁFORA COTIDIANA. PRÁCTICO Y CERCANO.
 - Dirigido a MUJERES DE 45+
 - NINGÚN dato científico concreto sin respaldo
@@ -480,7 +480,7 @@ FINAL ANTERIOR: {previo}
         for intento in range(3):
             t = llm(prompt, temperature=0.85, max_tokens=1000)
             t = limpiar_texto_narracion(t) if t else ""
-            if len(t.split()) >= 280:
+            if len(t.split()) >= 230:
                 prohibida, term = _contiene_afirmacion_prohibida(t)
                 if prohibida:
                     print(f"   ⚠️ Punto {i+1} contiene '{term}'. Regenerando...")
@@ -1247,7 +1247,7 @@ PUNTOS:
 8. NUNCA uses "debes hacer X para curar Y"
 9. NO inventes datos ni porcentajes
 
-SHORT 1 (Problema/Síntoma): empieza con situación REAL de mujer 45+
+SHORT 1 (Regla): título y primera frase con fórmula "Si [situación] después de los 50, no [acción]" en los primeros 3 segundos. Ej: "Si olvidas nombres después de los 50, no es Alzheimer"
 SHORT 2 (Solución/Mito): empieza con mito o creencia común
 
 SOLO JSON: {{"short1": {{"titulo": "...", "guion": "...", "hashtags": "#tag1 #tag2"}}, "short2": {{"titulo": "...", "guion": "...", "hashtags": "#tag1 #tag2"}}}}"""
@@ -1498,11 +1498,8 @@ def main():
         segs += sintetizar(nuevos)
         total = construir_timeline(segs)
 
-    if total > DURACION_MAXIMA_SEGUNDOS:
-        while total > DURACION_MAXIMA_SEGUNDOS:
-            idx = next((i for i in range(len(segs) - 1, -1, -1) if segs[i].get("expansion")), None)
-            if idx is None: break
-            segs.pop(idx); total = construir_timeline(segs)
+    while total > DURACION_MAXIMA_SEGUNDOS and len(segs) > 10:
+        segs.pop(); total = construir_timeline(segs)
 
     if total < DURACION_MINIMA_SEGUNDOS:
         print("❌ Duración insuficiente."); sys.exit(1)
