@@ -1,6 +1,5 @@
 {
   "ultimos_fondos": [
-    "Binary Pulse.mp3",
     "Forward Momentum.mp3",
     "Peak Momentum.mp3",
     "The Ascent.mp3",
@@ -9,7 +8,8 @@
     "Peak Momentum.mp3",
     "The Ascent.mp3",
     "Binary Pulse.mp3",
-    "Forward Momentum.mp3"
+    "Forward Momentum.mp3",
+    "Peak Momentum.mp3"
   ],
   "videos": [
     {
@@ -308,7 +308,17 @@
       "formato": "experimento_mental",
       "perfil": "escritora de desarrollo personal",
       "duracion_min": 9.9,
-      "fecha": "2026-12-31T13:39:36.709417-06:00"
+      "fecha": "2026-12-31T13:39:36.709417-06:00",
+      "vistas": 0
+    },
+    {
+      "id": "KJlRtFZ6fYw",
+      "titulo": "Salud mental: 5 claves para no absorber el estrés ajeno",
+      "tema": "empatia_espejo",
+      "formato": "lista_explicativa",
+      "perfil": "divulgadora de neurociencia para mujeres 45+",
+      "duracion_min": 9.8,
+      "fecha": "2027-01-02T12:05:15.351705-06:00"
     }
   ],
   "temas_recientes": [
@@ -330,9 +340,10 @@
     "azucar_cerebro",
     "memoria_olor",
     "insomnio_3am",
-    "cafeina_ansiedad"
+    "cafeina_ansiedad",
+    "empatia_espejo"
   ],
-  "ultima_publicacion": "2026-12-31T13:39:36.709417-06:00",
+  "ultima_publicacion": "2027-01-02T12:05:15.351705-06:00",
   "publicaciones_hoy": 0,
   "avatar_audiencia": {
     "edad": "18-35",
